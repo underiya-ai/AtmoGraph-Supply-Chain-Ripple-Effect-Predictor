@@ -20,11 +20,36 @@ Traditional supply chain predictive models rely on linear, isolated time-series 
 - Data Visualization
 
 ## Project Structure
-- `main.py` – Main project execution file.
-- `graph_dev/` – Graph network development and ripple simulation modules.
-- `AtmoGraph_DataPreprocessing/` – Dataset preprocessing pipelines and notebooks.
-- `index.html` – Browser-based interactive dashboard.
-- `README.md` – Project documentation.
+
+```text
+AtmoGraph-Supply-Chain-Ripple-Effect-Predictor/
+├── main.py                     # Main application CLI (options 0-47)
+├── index.html                  # Interactive browser dashboard
+├── data_preprocessing.py       # Disruption dataset validation & cleaning pipeline
+├── test_data_preprocessing.py  # Unit tests for data preprocessing
+├── requirements.txt            # Project Python dependencies
+├── README.md                   # Unified project documentation
+├── datasets/                   # Raw and processed supply chain datasets
+│   ├── raw/
+│   └── processed/
+├── graph_dev/                  # Graph Network Development module (Kishore)
+│   ├── build_network.py        # Generates nodes.csv and edges.csv
+│   ├── build_supplier_attributes.py # Computes disruption stats per supplier
+│   ├── graph_loader.py         # NetworkX directed graph builder & validator
+│   ├── downstream_analysis.py  # BFS downstream propagation analysis
+│   ├── ripple_simulation.py    # Disruption propagation heuristic
+│   ├── visualize_ripple.py     # SVG visualization generator
+│   ├── export_json.py          # API JSON export
+│   ├── test_graph_module.py    # Unit tests (graph loader & ripple)
+│   └── network_data/           # Synthetic nodes, edges & mapping tables
+├── eda_src/                    # Exploratory Data Analysis (Aniket)
+│   ├── notebooks/
+│   │   └── eda.ipynb           # Numerical, categorical, and correlation analysis
+│   └── README.md
+└── AtmoGraph_DataPreprocessing/# Preprocessing pipelines & notebooks (Sri Varshini)
+    ├── AtmoGraph_Data_Preprocessing.ipynb
+    └── data/
+```
 
 ## Modules & Features
 
@@ -33,6 +58,11 @@ Traditional supply chain predictive models rely on linear, isolated time-series 
 - Downstream ripple effect simulation and impact scoring.
 - Graph analysis, critical node identification, and SVG/JSON export.
 - Module lead: Kishore G.
+
+### 2. Exploratory Data Analysis (EDA)
+- Comprehensive univariate, bivariate, and categorical distributions.
+- Correlation matrices and statistical summaries of disruption factors.
+- Module lead: Aniket.
 
 ### 2. Ripple-Effect Prediction
 Choose option 45 from the menu, enter a disrupted company, and provide a severity from 1 to 100. AtmoGraph estimates downstream risk using network distance and the affected company's configured failure probability. This is a transparent heuristic for exploration.
