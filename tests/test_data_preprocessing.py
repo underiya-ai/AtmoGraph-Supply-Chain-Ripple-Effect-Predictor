@@ -4,7 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from data_preprocessing import FIELDS, preprocess_csv
+try:
+    from AtmoGraph_DataPreprocessing.data_preprocessing import FIELDS, preprocess_csv
+except ImportError:
+    from data_preprocessing import FIELDS, preprocess_csv
 
 
 VALID_ROW = {

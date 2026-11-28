@@ -11,7 +11,10 @@ from collections import deque
 from datetime import datetime
 from pathlib import Path
 
-from data_preprocessing import preprocess_csv
+try:
+    from AtmoGraph_DataPreprocessing.data_preprocessing import preprocess_csv
+except ImportError:
+    from data_preprocessing import preprocess_csv
 
 
 class AtmoGraph:

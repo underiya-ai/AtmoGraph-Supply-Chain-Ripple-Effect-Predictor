@@ -23,15 +23,19 @@ Traditional supply chain predictive models rely on linear, isolated time-series 
 
 ```text
 AtmoGraph-Supply-Chain-Ripple-Effect-Predictor/
-├── main.py                     # Main application CLI (options 0-47)
-├── index.html                  # Interactive browser dashboard
-├── data_preprocessing.py       # Disruption dataset validation & cleaning pipeline
-├── test_data_preprocessing.py  # Unit tests for data preprocessing
-├── requirements.txt            # Project Python dependencies
-├── README.md                   # Unified project documentation
-├── datasets/                   # Raw and processed supply chain datasets
-│   ├── raw/
-│   └── processed/
+├── main.py                     # Master application entrypoint CLI (options 0-47)
+├── requirements.txt            # Unified project Python dependencies
+├── README.md                   # Complete team project documentation & architecture guide
+├── .gitignore                  # Git ignore rules
+├── frontend/                   # Interactive browser dashboard UI
+│   └── index.html              # AtmoGraph visual web dashboard
+├── tests/                      # Automated unit test suite
+│   ├── __init__.py
+│   └── test_data_preprocessing.py
+├── AtmoGraph_DataPreprocessing/# Preprocessing module (Sri Varshini)
+│   ├── data_preprocessing.py   # Streaming dataset validation & cleaning pipeline
+│   ├── AtmoGraph_Data_Preprocessing.ipynb
+│   └── data/
 ├── graph_dev/                  # Graph Network Development module (Kishore)
 │   ├── build_network.py        # Generates nodes.csv and edges.csv
 │   ├── build_supplier_attributes.py # Computes disruption stats per supplier
@@ -42,13 +46,13 @@ AtmoGraph-Supply-Chain-Ripple-Effect-Predictor/
 │   ├── export_json.py          # API JSON export
 │   ├── test_graph_module.py    # Unit tests (graph loader & ripple)
 │   └── network_data/           # Synthetic nodes, edges & mapping tables
-├── eda_src/                    # Exploratory Data Analysis (Aniket)
+├── eda_src/                    # Exploratory Data Analysis module (Aniket)
 │   ├── notebooks/
-│   │   └── eda.ipynb           # Numerical, categorical, and correlation analysis
+│   │   └── eda.ipynb           # Univariate, bivariate, correlation analysis
 │   └── README.md
-└── AtmoGraph_DataPreprocessing/# Preprocessing pipelines & notebooks (Sri Varshini)
-    ├── AtmoGraph_Data_Preprocessing.ipynb
-    └── data/
+└── datasets/                   # Raw and processed supply chain datasets
+    ├── raw/
+    └── processed/
 ```
 
 ## Modules & Features
