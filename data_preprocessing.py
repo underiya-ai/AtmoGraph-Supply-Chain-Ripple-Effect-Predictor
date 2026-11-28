@@ -43,6 +43,8 @@ DECIMAL_RANGES = {
     "revenue_loss_usd": (0.0, None),
 }
 
+DERIVED_FIELDS = ("revenue_loss_outlier",)
+
 BOOLEAN_FIELDS = (
     "has_backup_supplier",
     "permanent_supplier_change",
@@ -65,6 +67,7 @@ CATEGORY_VALUES = {
         "Pharmaceuticals",
     ),
     "supplier_region": (
+        "Africa/Middle East",
         "Asia-Pacific",
         "Europe",
         "North America",
@@ -109,11 +112,30 @@ def _normalize_category(field, value):
     text = _normalize_text(value)
     if not text:
         raise ValueError("value is required")
-    known = {
-        candidate.casefold(): candidate
-        for candidate in CATEGORY_VALUES.get(field, ())
-    }
-    return known.get(text.casefold(), text.title())
+    candidates = CATEGORY_VALUES.get(field)
+    if candidates is None:
+        return text
+    known = {candidate.casefold(): candidate for candidate in candidates}
+    if text.casefold() not in known:
+        raise ValueError(
+            "must be one of: {}".format(", ".join(candidates))
+        )
+    return known[text.casefold()]
+
+
+def _quantile(sorted_values, quantile):
+    if not sorted_values:
+        return None
+    position = (len(sorted_values) - 1) * quantile
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    if lower == upper:
+        return sorted_values[lower]
+    fraction = position - lower
+    return (
+        sorted_values[lower] * (1.0 - fraction)
+        + sorted_values[upper] * fraction
+    )
 
 
 def _parse_integer(field, value):
@@ -301,6 +323,7 @@ def preprocess_csv(input_path, output_path, reject_path=None, report_path=None):
                 },
             }
             seen_ids = set()
+            accepted_revenue_values = []
 
             for record in reader:
                 report["input_rows"] += 1
@@ -325,7 +348,7 @@ def preprocess_csv(input_path, output_path, reject_path=None, report_path=None):
                         normalized_record
                     )
                     identifier = cleaned.get("disruption_id")
-                    if identifier:
+                    if identifier and not errors:
                         if identifier in seen_ids:
                             errors.append(
                                 "disruption_id: duplicate identifier {}".format(
@@ -362,6 +385,9 @@ def preprocess_csv(input_path, output_path, reject_path=None, report_path=None):
 
                 clean_writer.writerow(cleaned)
                 report["accepted_rows"] += 1
+                accepted_revenue_values.append(
+                    numeric_values["revenue_loss_usd"]
+                )
                 for field in CATEGORY_VALUES:
                     report["category_counts"][field][cleaned[field]] += 1
                 for field, number in numeric_values.items():
@@ -377,12 +403,68 @@ def preprocess_csv(input_path, output_path, reject_path=None, report_path=None):
                         else max(summary["max"], number)
                     )
 
+            accepted_revenue_values.sort()
+            first_quartile = _quantile(accepted_revenue_values, 0.25)
+            third_quartile = _quantile(accepted_revenue_values, 0.75)
+            if accepted_revenue_values:
+                interquartile_range = third_quartile - first_quartile
+                outlier_lower_bound = first_quartile - 1.5 * interquartile_range
+                outlier_upper_bound = third_quartile + 1.5 * interquartile_range
+            else:
+                outlier_lower_bound = None
+                outlier_upper_bound = None
+
+            outlier_count = 0
+            old_clean_path = temporary_paths[0]
+            clean_handle.close()
+            derived_handle = _temporary_file(output_path)
+            handles.append(derived_handle)
+            derived_writer = csv.DictWriter(
+                derived_handle,
+                fieldnames=FIELDS + DERIVED_FIELDS,
+                extrasaction="ignore",
+            )
+            derived_writer.writeheader()
+            with old_clean_path.open(
+                "r", encoding="utf-8", newline=""
+            ) as clean_source:
+                for cleaned in csv.DictReader(clean_source):
+                    revenue = float(cleaned["revenue_loss_usd"])
+                    is_outlier = (
+                        outlier_lower_bound is not None
+                        and (
+                            revenue < outlier_lower_bound
+                            or revenue > outlier_upper_bound
+                        )
+                    )
+                    cleaned["revenue_loss_outlier"] = str(is_outlier)
+                    outlier_count += int(is_outlier)
+                    derived_writer.writerow(cleaned)
+            derived_handle.close()
+            temporary_paths[0] = Path(derived_handle.name)
+            try:
+                old_clean_path.unlink()
+            except FileNotFoundError:
+                pass
+
             for field, summary in report["numeric_summary"].items():
                 if summary["count"]:
                     summary["mean"] = summary["sum"] / summary["count"]
                 else:
                     summary["mean"] = None
                 del summary["sum"]
+            report["derived_features"] = {
+                "revenue_loss_outlier": {
+                    "count": outlier_count,
+                    "percentage": (
+                        outlier_count / report["accepted_rows"] * 100.0
+                        if report["accepted_rows"]
+                        else 0.0
+                    ),
+                    "lower_bound": outlier_lower_bound,
+                    "upper_bound": outlier_upper_bound,
+                }
+            }
             report["error_counts"] = dict(sorted(report["error_counts"].items()))
             report["category_counts"] = {
                 field: dict(sorted(counts.items()))

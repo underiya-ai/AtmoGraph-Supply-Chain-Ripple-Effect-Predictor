@@ -1,0 +1,100 @@
+{
+  "input_file": "C:\\Users\\gorla\\OneDrive\\Desktop\\javaprograms\\AtmoGraph-Supply-Chain-Ripple-Effect-Predictor\\datasets\\raw\\supply_chain_disruption_recovery.csv",
+  "output_file": "C:\\Users\\gorla\\OneDrive\\Desktop\\javaprograms\\AtmoGraph-Supply-Chain-Ripple-Effect-Predictor\\datasets\\processed\\supply_chain_disruption_recovery_clean.csv",
+  "reject_file": "C:\\Users\\gorla\\OneDrive\\Desktop\\javaprograms\\AtmoGraph-Supply-Chain-Ripple-Effect-Predictor\\datasets\\processed\\supply_chain_disruption_recovery_clean_rejected.csv",
+  "report_file": "C:\\Users\\gorla\\OneDrive\\Desktop\\javaprograms\\AtmoGraph-Supply-Chain-Ripple-Effect-Predictor\\datasets\\processed\\supply_chain_disruption_recovery_clean_report.json",
+  "input_rows": 100000,
+  "accepted_rows": 100000,
+  "rejected_rows": 0,
+  "blank_rows": 0,
+  "duplicate_ids": 0,
+  "error_counts": {},
+  "category_counts": {
+    "disruption_type": {
+      "Cyber Attack": 14887,
+      "Factory Incident": 11878,
+      "Geopolitical": 18084,
+      "Labor Strike": 15017,
+      "Natural Disaster": 15016,
+      "Port Congestion": 25118
+    },
+    "industry": {
+      "Aerospace": 10049,
+      "Automotive": 24934,
+      "Consumer Goods": 20158,
+      "Electronics": 29844,
+      "Pharmaceuticals": 15015
+    },
+    "supplier_region": {
+      "Africa/Middle East": 8013,
+      "Asia-Pacific": 40262,
+      "Europe": 21890,
+      "North America": 19939,
+      "South America": 9896
+    },
+    "supplier_size": {
+      "Large": 24967,
+      "Medium": 45161,
+      "Small": 29872
+    },
+    "response_type": {
+      "Alternative Supplier": 44362,
+      "Combined Strategy": 11664,
+      "Customer Delay": 12429,
+      "Inventory Buffer": 12687,
+      "Production Reroute": 18858
+    }
+  },
+  "numeric_summary": {
+    "supplier_tier": {
+      "count": 100000,
+      "min": 1,
+      "max": 4,
+      "mean": 2.10121
+    },
+    "disruption_severity": {
+      "count": 100000,
+      "min": 1,
+      "max": 5,
+      "mean": 2.49711
+    },
+    "response_time_days": {
+      "count": 100000,
+      "min": 1,
+      "max": 64,
+      "mean": 4.06759
+    },
+    "partial_recovery_days": {
+      "count": 100000,
+      "min": 3,
+      "max": 337,
+      "mean": 27.51214
+    },
+    "full_recovery_days": {
+      "count": 100000,
+      "min": 8,
+      "max": 798,
+      "mean": 75.8411
+    },
+    "production_impact_pct": {
+      "count": 100000,
+      "min": 1.0,
+      "max": 100.0,
+      "mean": 31.411036999999887
+    },
+    "revenue_loss_usd": {
+      "count": 100000,
+      "min": 10000.0,
+      "max": 373130977.48,
+      "mean": 2522811.8556521675
+    }
+  },
+  "derived_features": {
+    "revenue_loss_outlier": {
+      "count": 10620,
+      "percentage": 10.620000000000001,
+      "lower_bound": -2985452.1699999995,
+      "upper_bound": 5780025.489999999
+    }
+  }
+}

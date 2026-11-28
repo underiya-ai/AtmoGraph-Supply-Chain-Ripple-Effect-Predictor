@@ -152,6 +152,35 @@ class PreprocessCsvTests(unittest.TestCase):
             self.assertEqual(list(csv.DictReader(rejected_file)), [])
         self.assertEqual(report["report_file"], str(report_file.resolve()))
 
+    def test_accepts_africa_middle_east_and_adds_revenue_outlier_feature(self):
+        normal = dict(VALID_ROW)
+        normal["supplier_region"] = "Africa/Middle East"
+        outlier = dict(VALID_ROW, disruption_id="DIS-000002")
+        outlier["revenue_loss_usd"] = "10000000"
+        outlier["supplier_region"] = "Africa/Middle East"
+        self.write_rows([normal, outlier])
+
+        report = self.run_pipeline()
+
+        with self.cleaned.open(encoding="utf-8", newline="") as cleaned_file:
+            rows = list(csv.DictReader(cleaned_file))
+        self.assertEqual(len(rows), 2)
+        self.assertIn("revenue_loss_outlier", rows[0])
+        self.assertIn(
+            rows[0]["supplier_region"],
+            ("Africa/Middle East",),
+        )
+        self.assertIn("revenue_loss_outlier", report["derived_features"])
+
+    def test_rejects_unknown_category(self):
+        invalid = dict(VALID_ROW, disruption_type="Unknown Event")
+        self.write_rows([invalid])
+
+        report = self.run_pipeline()
+
+        self.assertEqual(report["rejected_rows"], 1)
+        self.assertEqual(report["error_counts"]["disruption_type"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
