@@ -1,0 +1,664 @@
+{
+  "disrupted_node": "SUP-I1-R1-T4",
+  "disrupted_name": "Aerospace Supplier (Africa/Middle East, Tier 4)",
+  "start_impact": 80.0,
+  "recovery_days": 76.4,
+  "timeline": [
+    {
+      "day": 0,
+      "recovery_factor": 1.0,
+      "by_risk_level": {
+        "HIGH": 1,
+        "MEDIUM": 4,
+        "LOW": 14,
+        "RECOVERED": 0
+      },
+      "affected": [
+        {
+          "node_id": "SUP-I1-R1-T3",
+          "name": "Aerospace Supplier (Africa/Middle East, Tier 3)",
+          "node_type": "supplier",
+          "distance": 1,
+          "impact": 36.0,
+          "risk_level": "HIGH"
+        },
+        {
+          "node_id": "SUP-I1-R5-T3",
+          "name": "Aerospace Supplier (South America, Tier 3)",
+          "node_type": "supplier",
+          "distance": 1,
+          "impact": 18.0,
+          "risk_level": "MEDIUM"
+        },
+        {
+          "node_id": "SUP-I1-R4-T2",
+          "name": "Aerospace Supplier (North America, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 16.2,
+          "risk_level": "MEDIUM"
+        },
+        {
+          "node_id": "SUP-I1-R5-T2",
+          "name": "Aerospace Supplier (South America, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 16.2,
+          "risk_level": "MEDIUM"
+        },
+        {
+          "node_id": "SUP-I1-R1-T2",
+          "name": "Aerospace Supplier (Africa/Middle East, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 10.8,
+          "risk_level": "MEDIUM"
+        },
+        {
+          "node_id": "SUP-I1-R2-T1",
+          "name": "Aerospace Supplier (Asia-Pacific, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 9.72,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R3-T1",
+          "name": "Aerospace Supplier (Europe, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 9.72,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R5-T1",
+          "name": "Aerospace Supplier (South America, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 9.72,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R4-T1",
+          "name": "Aerospace Supplier (North America, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 4.86,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "FAC-I1-1",
+          "name": "Aerospace Factory 1",
+          "node_type": "factory",
+          "distance": 4,
+          "impact": 6.12,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "FAC-I1-2",
+          "name": "Aerospace Factory 2",
+          "node_type": "factory",
+          "distance": 4,
+          "impact": 6.12,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "WH-I1-1",
+          "name": "Aerospace Warehouse 1",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 5.51,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "WH-I1-2",
+          "name": "Aerospace Warehouse 2",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 5.51,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "WH-I1-3",
+          "name": "Aerospace Warehouse 3",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 5.51,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-1",
+          "name": "Aerospace Retailer 1",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 4.96,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-2",
+          "name": "Aerospace Retailer 2",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 4.96,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-3",
+          "name": "Aerospace Retailer 3",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 4.96,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-4",
+          "name": "Aerospace Retailer 4",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 4.96,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-5",
+          "name": "Aerospace Retailer 5",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 4.96,
+          "risk_level": "LOW"
+        }
+      ]
+    },
+    {
+      "day": 30,
+      "recovery_factor": 0.61,
+      "by_risk_level": {
+        "HIGH": 0,
+        "MEDIUM": 2,
+        "LOW": 17,
+        "RECOVERED": 0
+      },
+      "affected": [
+        {
+          "node_id": "SUP-I1-R1-T3",
+          "name": "Aerospace Supplier (Africa/Middle East, Tier 3)",
+          "node_type": "supplier",
+          "distance": 1,
+          "impact": 21.86,
+          "risk_level": "MEDIUM"
+        },
+        {
+          "node_id": "SUP-I1-R5-T3",
+          "name": "Aerospace Supplier (South America, Tier 3)",
+          "node_type": "supplier",
+          "distance": 1,
+          "impact": 10.93,
+          "risk_level": "MEDIUM"
+        },
+        {
+          "node_id": "SUP-I1-R4-T2",
+          "name": "Aerospace Supplier (North America, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 9.84,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R5-T2",
+          "name": "Aerospace Supplier (South America, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 9.84,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R1-T2",
+          "name": "Aerospace Supplier (Africa/Middle East, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 6.56,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R2-T1",
+          "name": "Aerospace Supplier (Asia-Pacific, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 5.9,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R3-T1",
+          "name": "Aerospace Supplier (Europe, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 5.9,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R5-T1",
+          "name": "Aerospace Supplier (South America, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 5.9,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R4-T1",
+          "name": "Aerospace Supplier (North America, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 2.95,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "FAC-I1-1",
+          "name": "Aerospace Factory 1",
+          "node_type": "factory",
+          "distance": 4,
+          "impact": 3.72,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "FAC-I1-2",
+          "name": "Aerospace Factory 2",
+          "node_type": "factory",
+          "distance": 4,
+          "impact": 3.72,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "WH-I1-1",
+          "name": "Aerospace Warehouse 1",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 3.35,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "WH-I1-2",
+          "name": "Aerospace Warehouse 2",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 3.35,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "WH-I1-3",
+          "name": "Aerospace Warehouse 3",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 3.35,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-1",
+          "name": "Aerospace Retailer 1",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 3.01,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-2",
+          "name": "Aerospace Retailer 2",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 3.01,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-3",
+          "name": "Aerospace Retailer 3",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 3.01,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-4",
+          "name": "Aerospace Retailer 4",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 3.01,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-5",
+          "name": "Aerospace Retailer 5",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 3.01,
+          "risk_level": "LOW"
+        }
+      ]
+    },
+    {
+      "day": 60,
+      "recovery_factor": 0.21,
+      "by_risk_level": {
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 19,
+        "RECOVERED": 0
+      },
+      "affected": [
+        {
+          "node_id": "SUP-I1-R1-T3",
+          "name": "Aerospace Supplier (Africa/Middle East, Tier 3)",
+          "node_type": "supplier",
+          "distance": 1,
+          "impact": 7.72,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R5-T3",
+          "name": "Aerospace Supplier (South America, Tier 3)",
+          "node_type": "supplier",
+          "distance": 1,
+          "impact": 3.86,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R4-T2",
+          "name": "Aerospace Supplier (North America, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 3.47,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R5-T2",
+          "name": "Aerospace Supplier (South America, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 3.47,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R1-T2",
+          "name": "Aerospace Supplier (Africa/Middle East, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 2.31,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R2-T1",
+          "name": "Aerospace Supplier (Asia-Pacific, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 2.08,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R3-T1",
+          "name": "Aerospace Supplier (Europe, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 2.08,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R5-T1",
+          "name": "Aerospace Supplier (South America, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 2.08,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "SUP-I1-R4-T1",
+          "name": "Aerospace Supplier (North America, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 1.04,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "FAC-I1-1",
+          "name": "Aerospace Factory 1",
+          "node_type": "factory",
+          "distance": 4,
+          "impact": 1.31,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "FAC-I1-2",
+          "name": "Aerospace Factory 2",
+          "node_type": "factory",
+          "distance": 4,
+          "impact": 1.31,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "WH-I1-1",
+          "name": "Aerospace Warehouse 1",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 1.18,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "WH-I1-2",
+          "name": "Aerospace Warehouse 2",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 1.18,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "WH-I1-3",
+          "name": "Aerospace Warehouse 3",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 1.18,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-1",
+          "name": "Aerospace Retailer 1",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 1.06,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-2",
+          "name": "Aerospace Retailer 2",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 1.06,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-3",
+          "name": "Aerospace Retailer 3",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 1.06,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-4",
+          "name": "Aerospace Retailer 4",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 1.06,
+          "risk_level": "LOW"
+        },
+        {
+          "node_id": "RET-I1-5",
+          "name": "Aerospace Retailer 5",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 1.06,
+          "risk_level": "LOW"
+        }
+      ]
+    },
+    {
+      "day": 90,
+      "recovery_factor": 0.0,
+      "by_risk_level": {
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "RECOVERED": 19
+      },
+      "affected": [
+        {
+          "node_id": "SUP-I1-R1-T3",
+          "name": "Aerospace Supplier (Africa/Middle East, Tier 3)",
+          "node_type": "supplier",
+          "distance": 1,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "SUP-I1-R5-T3",
+          "name": "Aerospace Supplier (South America, Tier 3)",
+          "node_type": "supplier",
+          "distance": 1,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "SUP-I1-R4-T2",
+          "name": "Aerospace Supplier (North America, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "SUP-I1-R5-T2",
+          "name": "Aerospace Supplier (South America, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "SUP-I1-R1-T2",
+          "name": "Aerospace Supplier (Africa/Middle East, Tier 2)",
+          "node_type": "supplier",
+          "distance": 2,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "SUP-I1-R2-T1",
+          "name": "Aerospace Supplier (Asia-Pacific, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "SUP-I1-R3-T1",
+          "name": "Aerospace Supplier (Europe, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "SUP-I1-R5-T1",
+          "name": "Aerospace Supplier (South America, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "SUP-I1-R4-T1",
+          "name": "Aerospace Supplier (North America, Tier 1)",
+          "node_type": "supplier",
+          "distance": 3,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "FAC-I1-1",
+          "name": "Aerospace Factory 1",
+          "node_type": "factory",
+          "distance": 4,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "FAC-I1-2",
+          "name": "Aerospace Factory 2",
+          "node_type": "factory",
+          "distance": 4,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "WH-I1-1",
+          "name": "Aerospace Warehouse 1",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "WH-I1-2",
+          "name": "Aerospace Warehouse 2",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "WH-I1-3",
+          "name": "Aerospace Warehouse 3",
+          "node_type": "warehouse",
+          "distance": 5,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "RET-I1-1",
+          "name": "Aerospace Retailer 1",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "RET-I1-2",
+          "name": "Aerospace Retailer 2",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "RET-I1-3",
+          "name": "Aerospace Retailer 3",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "RET-I1-4",
+          "name": "Aerospace Retailer 4",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        },
+        {
+          "node_id": "RET-I1-5",
+          "name": "Aerospace Retailer 5",
+          "node_type": "retailer",
+          "distance": 6,
+          "impact": 0.0,
+          "risk_level": "RECOVERED"
+        }
+      ]
+    }
+  ]
+}
