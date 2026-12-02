@@ -60,7 +60,10 @@ ranges, recovery-day ordering, and duplicate disruption IDs. It writes accepted
 rows to `datasets/processed/supply_chain_disruption_recovery_clean.csv`,
 invalid rows and reasons to a sibling `_rejected.csv`, and aggregate quality
 statistics to a sibling `_report.json`. Accepted rows also include a
-`revenue_loss_outlier` IQR-derived feature. The raw file is never overwritten.
+`revenue_loss_outlier` IQR-derived feature plus 60 additional preprocessing
+features: category indicators, normalized numeric values, ratios,
+interactions, bands, and supply-chain risk flags. The JSON report lists every
+generated feature column. The raw file is never overwritten.
 
 The same workflow can be run without opening the interactive menu:
 

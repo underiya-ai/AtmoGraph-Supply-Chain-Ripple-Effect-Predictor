@@ -45,6 +45,67 @@ DECIMAL_RANGES = {
 
 DERIVED_FIELDS = ("revenue_loss_outlier",)
 
+# Preprocessing feature catalog:
+# 24 category indicators, 2 boolean indicators, 10 numeric transforms,
+# 8 ratio/interaction features, 8 ordinal/bucket features, and 10 risk features.
+CATEGORY_DERIVED_FIELDS = tuple(
+    "{}_{}".format(field, re.sub(r"[^a-z0-9]+", "_", value.casefold()).strip("_"))
+    for field, values in CATEGORY_VALUES.items()
+    for value in values
+)
+NUMERIC_DERIVED_FIELDS = (
+    "supplier_tier_normalized",
+    "disruption_severity_normalized",
+    "production_impact_normalized",
+    "revenue_loss_log10",
+    "recovery_gap_days",
+    "response_to_partial_ratio",
+    "partial_to_full_ratio",
+    "revenue_per_recovery_day",
+    "revenue_per_impact_pct",
+    "days_to_recover_per_severity",
+)
+INTERACTION_DERIVED_FIELDS = (
+    "severity_impact_interaction",
+    "severity_recovery_interaction",
+    "tier_impact_interaction",
+    "tier_revenue_interaction",
+    "backup_severity_interaction",
+    "change_recovery_interaction",
+    "backup_change_interaction",
+    "high_impact_low_severity",
+)
+ORDINAL_DERIVED_FIELDS = (
+    "supplier_size_ordinal",
+    "response_speed_band",
+    "impact_band",
+    "severity_band",
+    "recovery_band",
+    "revenue_band",
+    "recovery_gap_band",
+    "supplier_tier_band",
+)
+RISK_DERIVED_FIELDS = (
+    "has_backup_supplier_flag",
+    "permanent_supplier_change_flag",
+    "composite_risk_score",
+    "composite_risk_band",
+    "high_revenue_risk",
+    "no_backup_high_severity",
+    "permanent_change_slow_recovery",
+    "fast_response_slow_recovery",
+    "critical_production_impact",
+    "slow_full_recovery",
+)
+DERIVED_FIELDS = (
+    ("revenue_loss_outlier",)
+    + CATEGORY_DERIVED_FIELDS
+    + NUMERIC_DERIVED_FIELDS
+    + INTERACTION_DERIVED_FIELDS
+    + ORDINAL_DERIVED_FIELDS
+    + RISK_DERIVED_FIELDS
+)
+
 BOOLEAN_FIELDS = (
     "has_backup_supplier",
     "permanent_supplier_change",
@@ -262,6 +323,119 @@ def _temporary_file(destination):
     return handle
 
 
+def _value_band(value, low, high):
+    if value < low:
+        return "Low"
+    if value > high:
+        return "High"
+    return "Medium"
+
+
+def _derive_features(cleaned, outlier_lower_bound, outlier_upper_bound):
+    """Create stable numeric, categorical, interaction, and risk features."""
+    derived = dict(cleaned)
+
+    for field, values in CATEGORY_VALUES.items():
+        source = cleaned[field]
+        for value in values:
+            suffix = re.sub(
+                r"[^a-z0-9]+", "_", value.casefold()
+            ).strip("_")
+            derived["{}_{}".format(field, suffix)] = str(source == value)
+
+    tier = int(cleaned["supplier_tier"])
+    severity = int(cleaned["disruption_severity"])
+    impact = float(cleaned["production_impact_pct"])
+    revenue = float(cleaned["revenue_loss_usd"])
+    response_days = int(cleaned["response_time_days"])
+    partial_days = int(cleaned["partial_recovery_days"])
+    full_days = int(cleaned["full_recovery_days"])
+    backup = cleaned["has_backup_supplier"] == "True"
+    permanent_change = cleaned["permanent_supplier_change"] == "True"
+    gap = full_days - partial_days
+
+    derived["revenue_loss_outlier"] = str(
+        outlier_lower_bound is not None
+        and (revenue < outlier_lower_bound or revenue > outlier_upper_bound)
+    )
+    derived["supplier_tier_normalized"] = format((tier - 1) / 3.0, ".15g")
+    derived["disruption_severity_normalized"] = format((severity - 1) / 4.0, ".15g")
+    derived["production_impact_normalized"] = format(impact / 100.0, ".15g")
+    derived["revenue_loss_log10"] = format(
+        math.log10(revenue) if revenue > 0 else 0.0, ".15g"
+    )
+    derived["recovery_gap_days"] = str(gap)
+    derived["response_to_partial_ratio"] = format(
+        response_days / partial_days if partial_days else 0.0, ".15g"
+    )
+    derived["partial_to_full_ratio"] = format(
+        partial_days / full_days if full_days else 0.0, ".15g"
+    )
+    derived["revenue_per_recovery_day"] = format(
+        revenue / full_days if full_days else revenue, ".15g"
+    )
+    derived["revenue_per_impact_pct"] = format(
+        revenue / impact if impact else revenue, ".15g"
+    )
+    derived["days_to_recover_per_severity"] = format(
+        full_days / severity, ".15g"
+    )
+
+    derived["severity_impact_interaction"] = format(severity * impact, ".15g")
+    derived["severity_recovery_interaction"] = format(severity * full_days, ".15g")
+    derived["tier_impact_interaction"] = format(tier * impact, ".15g")
+    derived["tier_revenue_interaction"] = format(tier * revenue, ".15g")
+    derived["backup_severity_interaction"] = str(int(backup) * severity)
+    derived["change_recovery_interaction"] = str(int(permanent_change) * full_days)
+    derived["backup_change_interaction"] = str(int(backup and permanent_change))
+    derived["high_impact_low_severity"] = str(impact >= 50.0 and severity <= 2)
+
+    size_ordinals = {"Small": 1, "Medium": 2, "Large": 3}
+    derived["supplier_size_ordinal"] = str(size_ordinals[cleaned["supplier_size"]])
+    derived["response_speed_band"] = _value_band(response_days, 3, 14)
+    derived["impact_band"] = _value_band(impact, 25.0, 60.0)
+    derived["severity_band"] = _value_band(severity, 2, 4)
+    derived["recovery_band"] = _value_band(full_days, 30, 90)
+    derived["revenue_band"] = _value_band(
+        revenue,
+        outlier_lower_bound if outlier_lower_bound is not None else 250000.0,
+        outlier_upper_bound if outlier_upper_bound is not None else 3000000.0,
+    )
+    derived["recovery_gap_band"] = _value_band(gap, 15, 60)
+    derived["supplier_tier_band"] = _value_band(tier, 2, 3)
+
+    derived["has_backup_supplier_flag"] = str(int(backup))
+    derived["permanent_supplier_change_flag"] = str(int(permanent_change))
+    risk_score = (
+        severity * 12
+        + impact * 0.5
+        + tier * 4
+        + (0 if backup else 18)
+        + (12 if permanent_change else 0)
+        + min(full_days / 10.0, 30.0)
+    )
+    risk_score = min(100.0, risk_score)
+    derived["composite_risk_score"] = format(risk_score, ".15g")
+    derived["composite_risk_band"] = (
+        "High" if risk_score >= 70 else "Medium" if risk_score >= 40 else "Low"
+    )
+    derived["high_revenue_risk"] = str(
+        outlier_lower_bound is not None
+        and revenue > outlier_upper_bound
+    )
+    derived["no_backup_high_severity"] = str(not backup and severity >= 4)
+    derived["permanent_change_slow_recovery"] = str(
+        permanent_change and full_days >= 90
+    )
+    derived["fast_response_slow_recovery"] = str(
+        response_days <= 3 and full_days >= 90
+    )
+    derived["critical_production_impact"] = str(impact >= 75.0)
+    derived["slow_full_recovery"] = str(full_days >= 180)
+
+    return derived
+
+
 def preprocess_csv(input_path, output_path, reject_path=None, report_path=None):
     """Clean a CSV in one pass, separating invalid rows and writing a report."""
     input_path = Path(input_path)
@@ -430,16 +604,13 @@ def preprocess_csv(input_path, output_path, reject_path=None, report_path=None):
             ) as clean_source:
                 for cleaned in csv.DictReader(clean_source):
                     revenue = float(cleaned["revenue_loss_usd"])
-                    is_outlier = (
-                        outlier_lower_bound is not None
-                        and (
-                            revenue < outlier_lower_bound
-                            or revenue > outlier_upper_bound
-                        )
+                    derived = _derive_features(
+                        cleaned,
+                        outlier_lower_bound,
+                        outlier_upper_bound,
                     )
-                    cleaned["revenue_loss_outlier"] = str(is_outlier)
-                    outlier_count += int(is_outlier)
-                    derived_writer.writerow(cleaned)
+                    outlier_count += int(derived["revenue_loss_outlier"] == "True")
+                    derived_writer.writerow(derived)
             derived_handle.close()
             temporary_paths[0] = Path(derived_handle.name)
             try:
@@ -463,7 +634,9 @@ def preprocess_csv(input_path, output_path, reject_path=None, report_path=None):
                     ),
                     "lower_bound": outlier_lower_bound,
                     "upper_bound": outlier_upper_bound,
-                }
+                },
+                "feature_columns": list(DERIVED_FIELDS),
+                "feature_column_count": len(DERIVED_FIELDS),
             }
             report["error_counts"] = dict(sorted(report["error_counts"].items()))
             report["category_counts"] = {

@@ -181,6 +181,22 @@ class PreprocessCsvTests(unittest.TestCase):
         self.assertEqual(report["rejected_rows"], 1)
         self.assertEqual(report["error_counts"]["disruption_type"], 1)
 
+    def test_emits_extended_preprocessing_feature_set(self):
+        self.write_rows([VALID_ROW])
+
+        report = self.run_pipeline()
+
+        with self.cleaned.open(encoding="utf-8", newline="") as cleaned_file:
+            row = next(csv.DictReader(cleaned_file))
+        self.assertGreaterEqual(report["derived_features"]["feature_column_count"], 50)
+        self.assertEqual(
+            len(row),
+            len(FIELDS) + report["derived_features"]["feature_column_count"],
+        )
+        self.assertIn("revenue_loss_log10", row)
+        self.assertIn("composite_risk_score", row)
+        self.assertIn("disruption_type_cyber_attack", row)
+
 
 if __name__ == "__main__":
     unittest.main()
