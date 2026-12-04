@@ -1,0 +1,151 @@
+node_id,node_type,industry,region,tier,in_degree,out_degree,downstream_count,upstream_count,betweenness,avg_full_recovery_days,avg_production_impact_pct,avg_disruption_severity
+SUP-I1-R1-T1,supplier,Aerospace,Africa/Middle East,1,1,2,10,7,0.0007,69.91,38.99,2.5
+SUP-I1-R1-T2,supplier,Aerospace,Africa/Middle East,2,3,3,13,7,0.0021,70.62,31.01,2.41
+SUP-I1-R1-T3,supplier,Aerospace,Africa/Middle East,3,2,2,16,2,0.0009,79.71,26.61,2.53
+SUP-I1-R1-T4,supplier,Aerospace,Africa/Middle East,4,0,2,19,0,0.0,76.37,21.05,2.51
+SUP-I1-R2-T1,supplier,Aerospace,Asia-Pacific,1,3,2,10,13,0.0021,74.53,37.47,2.49
+SUP-I1-R2-T2,supplier,Aerospace,Asia-Pacific,2,3,2,12,6,0.0013,73.42,31.49,2.48
+SUP-I1-R2-T3,supplier,Aerospace,Asia-Pacific,3,2,3,18,2,0.0011,78.35,26.41,2.5
+SUP-I1-R2-T4,supplier,Aerospace,Asia-Pacific,4,0,2,20,0,0.0,86.25,21.07,2.56
+SUP-I1-R3-T1,supplier,Aerospace,Europe,1,4,2,10,14,0.0024,69.15,36.75,2.43
+SUP-I1-R3-T2,supplier,Aerospace,Europe,2,1,2,12,3,0.0004,78.08,31.87,2.49
+SUP-I1-R3-T3,supplier,Aerospace,Europe,3,1,2,17,1,0.0003,77.51,27.5,2.53
+SUP-I1-R3-T4,supplier,Aerospace,Europe,4,0,2,22,0,0.0,83.68,22.07,2.53
+SUP-I1-R4-T1,supplier,Aerospace,North America,1,2,2,10,9,0.001,72.05,37.08,2.5
+SUP-I1-R4-T2,supplier,Aerospace,North America,2,1,2,12,5,0.0008,75.36,30.91,2.46
+SUP-I1-R4-T3,supplier,Aerospace,North America,3,1,2,15,1,0.0004,79.6,26.43,2.51
+SUP-I1-R4-T4,supplier,Aerospace,North America,4,0,2,19,0,0.0,74.89,20.45,2.5
+SUP-I1-R5-T1,supplier,Aerospace,South America,1,1,2,10,8,0.0006,75.17,39.36,2.57
+SUP-I1-R5-T2,supplier,Aerospace,South America,2,3,2,12,7,0.0017,76.56,32.86,2.53
+SUP-I1-R5-T3,supplier,Aerospace,South America,3,4,2,14,4,0.0013,74.51,26.56,2.46
+SUP-I1-R5-T4,supplier,Aerospace,South America,4,0,2,18,0,0.0,79.64,20.49,2.44
+FAC-I1-1,factory,Aerospace,Africa/Middle East,,5,2,6,20,0.0038,,,
+FAC-I1-2,factory,Aerospace,Asia-Pacific,,5,2,6,20,0.0035,,,
+WH-I1-1,warehouse,Aerospace,Africa/Middle East,,1,3,3,21,0.0018,,,
+WH-I1-2,warehouse,Aerospace,Asia-Pacific,,2,2,2,22,0.0017,,,
+WH-I1-3,warehouse,Aerospace,Europe,,1,2,2,21,0.0015,,,
+RET-I1-1,retailer,Aerospace,Africa/Middle East,,1,0,0,23,0.0,,,
+RET-I1-2,retailer,Aerospace,Asia-Pacific,,2,0,0,24,0.0,,,
+RET-I1-3,retailer,Aerospace,Europe,,1,0,0,22,0.0,,,
+RET-I1-4,retailer,Aerospace,North America,,1,0,0,22,0.0,,,
+RET-I1-5,retailer,Aerospace,South America,,2,0,0,24,0.0,,,
+SUP-I2-R1-T1,supplier,Automotive,Africa/Middle East,1,3,2,10,13,0.002,74.89,38.28,2.52
+SUP-I2-R1-T2,supplier,Automotive,Africa/Middle East,2,1,2,12,2,0.0004,76.05,32.19,2.49
+SUP-I2-R1-T3,supplier,Automotive,Africa/Middle East,3,1,2,16,1,0.0004,81.17,26.81,2.53
+SUP-I2-R1-T4,supplier,Automotive,Africa/Middle East,4,0,2,19,0,0.0,80.59,20.36,2.48
+SUP-I2-R2-T1,supplier,Automotive,Asia-Pacific,1,2,2,10,11,0.0015,72.81,37.33,2.5
+SUP-I2-R2-T2,supplier,Automotive,Asia-Pacific,2,4,3,13,9,0.0032,73.22,31.29,2.45
+SUP-I2-R2-T3,supplier,Automotive,Asia-Pacific,3,3,2,16,3,0.0012,78.17,26.48,2.48
+SUP-I2-R2-T4,supplier,Automotive,Asia-Pacific,4,0,2,20,0,0.0,80.35,20.46,2.45
+SUP-I2-R3-T1,supplier,Automotive,Europe,1,4,2,10,14,0.002,71.6,37.67,2.5
+SUP-I2-R3-T2,supplier,Automotive,Europe,2,1,2,12,3,0.0006,74.52,31.61,2.46
+SUP-I2-R3-T3,supplier,Automotive,Europe,3,4,2,16,4,0.0015,77.96,26.53,2.48
+SUP-I2-R3-T4,supplier,Automotive,Europe,4,0,3,22,0,0.0,81.54,21.45,2.51
+SUP-I2-R4-T1,supplier,Automotive,North America,1,1,2,10,4,0.0004,72.67,37.52,2.5
+SUP-I2-R4-T2,supplier,Automotive,North America,2,2,2,12,6,0.0012,73.86,32.15,2.49
+SUP-I2-R4-T3,supplier,Automotive,North America,3,2,2,15,2,0.0006,81.7,26.46,2.52
+SUP-I2-R4-T4,supplier,Automotive,North America,4,0,2,19,0,0.0,79.2,20.25,2.46
+SUP-I2-R5-T1,supplier,Automotive,South America,1,1,2,10,10,0.0009,72.45,37.89,2.51
+SUP-I2-R5-T2,supplier,Automotive,South America,2,2,2,12,6,0.001,76.19,32.89,2.54
+SUP-I2-R5-T3,supplier,Automotive,South America,3,1,2,16,1,0.0003,79.95,26.63,2.53
+SUP-I2-R5-T4,supplier,Automotive,South America,4,0,2,19,0,0.0,82.73,20.75,2.48
+FAC-I2-1,factory,Automotive,Africa/Middle East,,5,3,8,20,0.0047,,,
+FAC-I2-2,factory,Automotive,Asia-Pacific,,5,2,6,20,0.0026,,,
+WH-I2-1,warehouse,Automotive,Africa/Middle East,,2,2,2,22,0.0012,,,
+WH-I2-2,warehouse,Automotive,Asia-Pacific,,2,3,3,22,0.0025,,,
+WH-I2-3,warehouse,Automotive,Europe,,1,2,2,21,0.0013,,,
+RET-I2-1,retailer,Automotive,Africa/Middle East,,2,0,0,24,0.0,,,
+RET-I2-2,retailer,Automotive,Asia-Pacific,,1,0,0,23,0.0,,,
+RET-I2-3,retailer,Automotive,Europe,,1,0,0,23,0.0,,,
+RET-I2-4,retailer,Automotive,North America,,1,0,0,22,0.0,,,
+RET-I2-5,retailer,Automotive,South America,,2,0,0,24,0.0,,,
+SUP-I3-R1-T1,supplier,Consumer Goods,Africa/Middle East,1,3,2,10,13,0.0021,72.85,35.7,2.46
+SUP-I3-R1-T2,supplier,Consumer Goods,Africa/Middle East,2,2,2,12,4,0.0009,73.19,32.04,2.49
+SUP-I3-R1-T3,supplier,Consumer Goods,Africa/Middle East,3,3,2,15,3,0.001,78.99,25.99,2.53
+SUP-I3-R1-T4,supplier,Consumer Goods,Africa/Middle East,4,0,2,20,0,0.0,86.53,20.93,2.5
+SUP-I3-R2-T1,supplier,Consumer Goods,Asia-Pacific,1,2,2,10,12,0.0016,72.1,37.62,2.51
+SUP-I3-R2-T2,supplier,Consumer Goods,Asia-Pacific,2,3,2,12,8,0.0022,75.62,31.67,2.48
+SUP-I3-R2-T3,supplier,Consumer Goods,Asia-Pacific,3,1,2,16,1,0.0003,79.25,26.28,2.48
+SUP-I3-R2-T4,supplier,Consumer Goods,Asia-Pacific,4,0,2,18,0,0.0,83.02,21.19,2.53
+SUP-I3-R3-T1,supplier,Consumer Goods,Europe,1,3,2,10,12,0.0017,74.29,38.21,2.51
+SUP-I3-R3-T2,supplier,Consumer Goods,Europe,2,2,2,12,7,0.0017,75.98,32.41,2.5
+SUP-I3-R3-T3,supplier,Consumer Goods,Europe,3,3,2,16,3,0.0012,79.83,26.1,2.54
+SUP-I3-R3-T4,supplier,Consumer Goods,Europe,4,0,3,22,0,0.0,78.21,21.35,2.53
+SUP-I3-R4-T1,supplier,Consumer Goods,North America,1,1,2,10,6,0.0006,71.02,37.23,2.47
+SUP-I3-R4-T2,supplier,Consumer Goods,North America,2,2,2,12,5,0.0012,73.31,32.08,2.49
+SUP-I3-R4-T3,supplier,Consumer Goods,North America,3,1,2,15,1,0.0004,78.58,26.42,2.47
+SUP-I3-R4-T4,supplier,Consumer Goods,North America,4,0,2,20,0,0.0,77.13,21.89,2.52
+SUP-I3-R5-T1,supplier,Consumer Goods,South America,1,1,2,10,8,0.0008,70.16,37.33,2.46
+SUP-I3-R5-T2,supplier,Consumer Goods,South America,2,1,2,12,2,0.0004,78.07,33.15,2.58
+SUP-I3-R5-T3,supplier,Consumer Goods,South America,3,3,2,16,3,0.0011,80.83,27.85,2.61
+SUP-I3-R5-T4,supplier,Consumer Goods,South America,4,0,2,20,0,0.0,81.08,22.04,2.47
+FAC-I3-1,factory,Consumer Goods,Africa/Middle East,,5,2,7,20,0.0042,,,
+FAC-I3-2,factory,Consumer Goods,Asia-Pacific,,5,2,5,20,0.003,,,
+WH-I3-1,warehouse,Consumer Goods,Africa/Middle East,,1,2,2,21,0.0006,,,
+WH-I3-2,warehouse,Consumer Goods,Asia-Pacific,,1,2,2,21,0.0019,,,
+WH-I3-3,warehouse,Consumer Goods,Europe,,2,3,3,22,0.0023,,,
+RET-I3-1,retailer,Consumer Goods,Africa/Middle East,,1,0,0,23,0.0,,,
+RET-I3-2,retailer,Consumer Goods,Asia-Pacific,,1,0,0,22,0.0,,,
+RET-I3-3,retailer,Consumer Goods,Europe,,2,0,0,24,0.0,,,
+RET-I3-4,retailer,Consumer Goods,North America,,2,0,0,24,0.0,,,
+RET-I3-5,retailer,Consumer Goods,South America,,1,0,0,22,0.0,,,
+SUP-I4-R1-T1,supplier,Electronics,Africa/Middle East,1,1,2,10,5,0.0003,72.37,38.57,2.52
+SUP-I4-R1-T2,supplier,Electronics,Africa/Middle East,2,3,2,12,6,0.0014,78.89,32.84,2.53
+SUP-I4-R1-T3,supplier,Electronics,Africa/Middle East,3,3,3,18,3,0.0016,80.78,26.35,2.47
+SUP-I4-R1-T4,supplier,Electronics,Africa/Middle East,4,0,2,20,0,0.0,86.72,21.82,2.54
+SUP-I4-R2-T1,supplier,Electronics,Asia-Pacific,1,3,2,10,13,0.0021,73.2,37.5,2.5
+SUP-I4-R2-T2,supplier,Electronics,Asia-Pacific,2,3,2,12,8,0.0017,75.42,32.1,2.5
+SUP-I4-R2-T3,supplier,Electronics,Asia-Pacific,3,2,2,15,2,0.0005,78.85,26.61,2.49
+SUP-I4-R2-T4,supplier,Electronics,Asia-Pacific,4,0,2,19,0,0.0,82.27,20.67,2.49
+SUP-I4-R3-T1,supplier,Electronics,Europe,1,1,2,10,9,0.0008,70.05,36.9,2.46
+SUP-I4-R3-T2,supplier,Electronics,Europe,2,1,2,12,3,0.0004,76.34,32.03,2.5
+SUP-I4-R3-T3,supplier,Electronics,Europe,3,2,3,16,2,0.0009,80.43,26.52,2.51
+SUP-I4-R3-T4,supplier,Electronics,Europe,4,0,2,20,0,0.0,82.64,21.88,2.56
+SUP-I4-R4-T1,supplier,Electronics,North America,1,3,2,10,13,0.0021,72.05,37.28,2.49
+SUP-I4-R4-T2,supplier,Electronics,North America,2,1,3,13,4,0.0009,75.75,32.05,2.53
+SUP-I4-R4-T3,supplier,Electronics,North America,3,2,2,16,2,0.0007,78.6,26.46,2.52
+SUP-I4-R4-T4,supplier,Electronics,North America,4,0,2,20,0,0.0,79.17,20.89,2.46
+SUP-I4-R5-T1,supplier,Electronics,South America,1,3,2,10,12,0.0015,72.2,37.16,2.48
+SUP-I4-R5-T2,supplier,Electronics,South America,2,4,2,12,9,0.0019,73.19,31.37,2.46
+SUP-I4-R5-T3,supplier,Electronics,South America,3,1,2,15,1,0.0004,77.26,25.83,2.46
+SUP-I4-R5-T4,supplier,Electronics,South America,4,0,2,22,0,0.0,82.57,21.43,2.53
+FAC-I4-1,factory,Electronics,Africa/Middle East,,5,2,6,20,0.0041,,,
+FAC-I4-2,factory,Electronics,Asia-Pacific,,5,2,5,20,0.0032,,,
+WH-I4-1,warehouse,Electronics,Africa/Middle East,,1,3,3,21,0.0022,,,
+WH-I4-2,warehouse,Electronics,Asia-Pacific,,2,2,2,22,0.0013,,,
+WH-I4-3,warehouse,Electronics,Europe,,1,2,2,21,0.0013,,,
+RET-I4-1,retailer,Electronics,Africa/Middle East,,1,0,0,22,0.0,,,
+RET-I4-2,retailer,Electronics,Asia-Pacific,,2,0,0,24,0.0,,,
+RET-I4-3,retailer,Electronics,Europe,,1,0,0,22,0.0,,,
+RET-I4-4,retailer,Electronics,North America,,1,0,0,22,0.0,,,
+RET-I4-5,retailer,Electronics,South America,,2,0,0,24,0.0,,,
+SUP-I5-R1-T1,supplier,Pharmaceuticals,Africa/Middle East,1,1,2,10,6,0.0007,74.3,37.62,2.49
+SUP-I5-R1-T2,supplier,Pharmaceuticals,Africa/Middle East,2,2,2,12,5,0.0012,79.42,33.93,2.63
+SUP-I5-R1-T3,supplier,Pharmaceuticals,Africa/Middle East,3,3,2,15,3,0.0011,84.04,25.96,2.51
+SUP-I5-R1-T4,supplier,Pharmaceuticals,Africa/Middle East,4,0,2,18,0,0.0,82.28,20.37,2.44
+SUP-I5-R2-T1,supplier,Pharmaceuticals,Asia-Pacific,1,1,2,10,3,0.0004,72.79,37.46,2.5
+SUP-I5-R2-T2,supplier,Pharmaceuticals,Asia-Pacific,2,4,2,12,9,0.0022,77.28,32.38,2.52
+SUP-I5-R2-T3,supplier,Pharmaceuticals,Asia-Pacific,3,2,2,15,2,0.0007,78.82,26.28,2.5
+SUP-I5-R2-T4,supplier,Pharmaceuticals,Asia-Pacific,4,0,2,20,0,0.0,79.23,20.5,2.43
+SUP-I5-R3-T1,supplier,Pharmaceuticals,Europe,1,2,2,10,11,0.0015,72.3,37.71,2.54
+SUP-I5-R3-T2,supplier,Pharmaceuticals,Europe,2,1,2,12,4,0.0005,77.14,32.06,2.52
+SUP-I5-R3-T3,supplier,Pharmaceuticals,Europe,3,1,2,15,1,0.0003,79.93,26.36,2.54
+SUP-I5-R3-T4,supplier,Pharmaceuticals,Europe,4,0,2,19,0,0.0,82.14,22.31,2.61
+SUP-I5-R4-T1,supplier,Pharmaceuticals,North America,1,4,2,10,14,0.003,71.75,36.3,2.43
+SUP-I5-R4-T2,supplier,Pharmaceuticals,North America,2,3,2,12,7,0.0016,75.11,32.17,2.51
+SUP-I5-R4-T3,supplier,Pharmaceuticals,North America,3,3,3,16,3,0.0014,81.88,26.75,2.55
+SUP-I5-R4-T4,supplier,Pharmaceuticals,North America,4,0,2,20,0,0.0,76.26,20.7,2.42
+SUP-I5-R5-T1,supplier,Pharmaceuticals,South America,1,2,2,10,9,0.0012,68.94,35.53,2.45
+SUP-I5-R5-T2,supplier,Pharmaceuticals,South America,2,1,2,12,2,0.0004,75.55,31.57,2.49
+SUP-I5-R5-T3,supplier,Pharmaceuticals,South America,3,1,2,15,1,0.0003,82.34,27.45,2.57
+SUP-I5-R5-T4,supplier,Pharmaceuticals,South America,4,0,2,17,0,0.0,70.76,19.48,2.42
+FAC-I5-1,factory,Pharmaceuticals,Africa/Middle East,,5,3,8,20,0.0044,,,
+FAC-I5-2,factory,Pharmaceuticals,Asia-Pacific,,5,2,7,20,0.0029,,,
+WH-I5-1,warehouse,Pharmaceuticals,Africa/Middle East,,2,2,2,22,0.0017,,,
+WH-I5-2,warehouse,Pharmaceuticals,Asia-Pacific,,1,2,2,21,0.0006,,,
+WH-I5-3,warehouse,Pharmaceuticals,Europe,,2,3,3,22,0.0027,,,
+RET-I5-1,retailer,Pharmaceuticals,Africa/Middle East,,2,0,0,24,0.0,,,
+RET-I5-2,retailer,Pharmaceuticals,Asia-Pacific,,2,0,0,24,0.0,,,
+RET-I5-3,retailer,Pharmaceuticals,Europe,,1,0,0,23,0.0,,,
+RET-I5-4,retailer,Pharmaceuticals,North America,,1,0,0,23,0.0,,,
+RET-I5-5,retailer,Pharmaceuticals,South America,,1,0,0,23,0.0,,,
