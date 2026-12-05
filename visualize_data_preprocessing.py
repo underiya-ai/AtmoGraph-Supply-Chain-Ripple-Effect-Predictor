@@ -53,7 +53,7 @@ def generate_preprocessing_graphs(
     )
     output_file.parent.mkdir(parents=True, exist_ok=True)
 
-    figure, axes = plt.subplots(2, 2, figsize=(14, 10))
+    figure, axes = plt.subplots(2, 3, figsize=(18, 11))
     figure.suptitle("AtmoGraph Data Preprocessing Dashboard", fontsize=16)
 
     if report:
@@ -125,6 +125,74 @@ def generate_preprocessing_graphs(
     axes[1, 1].set_title("Most Frequent Category per Field")
     axes[1, 1].set_ylabel("Rows")
     axes[1, 1].tick_params(axis="x", rotation=20)
+
+    risk_counts = {"Low": 0, "Medium": 0, "High": 0}
+    for row in rows:
+        risk_band = row.get("composite_risk_band", "Unknown")
+        if risk_band in risk_counts:
+            risk_counts[risk_band] += 1
+    if sum(risk_counts.values()) > 0:
+        axes[1, 2].pie(
+            risk_counts.values(),
+            labels=risk_counts.keys(),
+            colors=["#2A9D8F", "#E9C46A", "#E76F51"],
+            autopct="%1.1f%%",
+            startangle=90,
+            wedgeprops={"edgecolor": "white"},
+        )
+    else:
+        axes[1, 2].text(
+            0.5,
+            0.5,
+            "Risk bands unavailable",
+            ha="center",
+            va="center",
+            fontsize=11,
+        )
+    axes[1, 2].set_title("Composite Risk Distribution")
+    axes[1, 2].axis("equal")
+
+    axes[0, 2].axis("off")
+    axes[0, 2].text(
+        0.05,
+        0.90,
+        "Dataset Summary",
+        fontsize=13,
+        fontweight="bold",
+    )
+    summary_lines = [
+        "Cleaned rows: {}".format(len(rows)),
+        "Numeric features: {}".format(
+            sum(
+                1
+                for field in rows[0]
+                if field in {
+                    "supplier_tier",
+                    "disruption_severity",
+                    "production_impact_pct",
+                    "revenue_loss_usd",
+                    "response_time_days",
+                    "partial_recovery_days",
+                    "full_recovery_days",
+                }
+            )
+            if rows
+            else 0
+        ),
+        "Rejection rate: {:.1f}%".format(
+            report["rejected_rows"] / report["input_rows"] * 100.0
+            if report and report.get("input_rows")
+            else 0.0
+        ),
+    ]
+    axes[0, 2].text(
+        0.05,
+        0.72,
+        "\n".join(summary_lines),
+        fontsize=11,
+        va="top",
+        linespacing=1.8,
+    )
 
     figure.tight_layout(rect=[0, 0, 1, 0.96])
     figure.savefig(output_file, dpi=150)
