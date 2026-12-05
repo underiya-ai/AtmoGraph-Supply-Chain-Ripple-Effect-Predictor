@@ -135,6 +135,13 @@ RISK_DERIVED_FIELDS = (
     "critical_production_impact",
     "slow_full_recovery",
 )
+OPERATIONAL_DERIVED_FIELDS = (
+    "response_efficiency_ratio",
+    "partial_recovery_progress",
+    "full_recovery_load",
+    "impact_per_recovery_day",
+    "recovery_pressure_score",
+)
 DERIVED_FIELDS = (
     ("revenue_loss_outlier",)
     + CATEGORY_DERIVED_FIELDS
@@ -142,6 +149,7 @@ DERIVED_FIELDS = (
     + INTERACTION_DERIVED_FIELDS
     + ORDINAL_DERIVED_FIELDS
     + RISK_DERIVED_FIELDS
+    + OPERATIONAL_DERIVED_FIELDS
 )
 
 BOOLEAN_VALUES = {
@@ -443,6 +451,32 @@ def _derive_features(cleaned, outlier_lower_bound, outlier_upper_bound):
     )
     derived["critical_production_impact"] = str(impact >= 75.0)
     derived["slow_full_recovery"] = str(full_days >= 180)
+    derived["response_efficiency_ratio"] = format(
+        partial_days / response_days if response_days else 1.0,
+        ".15g",
+    )
+    derived["partial_recovery_progress"] = format(
+        partial_days / full_days if full_days else 0.0,
+        ".15g",
+    )
+    derived["full_recovery_load"] = format(
+        full_days * (1.0 + impact / 100.0),
+        ".15g",
+    )
+    derived["impact_per_recovery_day"] = format(
+        impact / full_days if full_days else impact,
+        ".15g",
+    )
+    derived["recovery_pressure_score"] = format(
+        min(
+            100.0,
+            severity * 8
+            + impact * 0.35
+            + min(full_days / 2.0, 40.0)
+            + (15.0 if not backup else 0.0),
+        ),
+        ".15g",
+    )
 
     return derived
 
