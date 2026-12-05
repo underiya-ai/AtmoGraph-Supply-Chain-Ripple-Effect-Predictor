@@ -144,6 +144,9 @@ OPERATIONAL_DERIVED_FIELDS = (
     "response_buffer_days",
     "revenue_exposure_per_day",
     "recovery_resilience_score",
+    "impact_weighted_revenue",
+    "loss_per_recovery_day",
+    "operational_continuity_score",
 )
 DERIVED_FIELDS = (
     ("revenue_loss_outlier",)
@@ -494,6 +497,25 @@ def _derive_features(cleaned, outlier_lower_bound, outlier_upper_bound):
     )
     derived["recovery_resilience_score"] = format(
         max(0.0, min(100.0, 100.0 - resilience_score)),
+        ".15g",
+    )
+    derived["impact_weighted_revenue"] = format(
+        revenue * (impact / 100.0),
+        ".15g",
+    )
+    derived["loss_per_recovery_day"] = format(
+        (revenue * impact / 100.0) / full_days
+        if full_days else revenue * impact / 100.0,
+        ".15g",
+    )
+    continuity_score = (
+        (100.0 - impact)
+        - (severity * 5.0)
+        - (full_days * 0.25)
+        + (20.0 if backup else 0.0)
+    )
+    derived["operational_continuity_score"] = format(
+        max(0.0, min(100.0, continuity_score)),
         ".15g",
     )
 

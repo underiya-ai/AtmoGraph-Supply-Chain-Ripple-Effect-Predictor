@@ -237,6 +237,8 @@ class PreprocessCsvTests(unittest.TestCase):
         self.assertIn("recovery_pressure_score", row)
         self.assertIn("recovery_resilience_score", row)
         self.assertIn("revenue_exposure_per_day", row)
+        self.assertIn("impact_weighted_revenue", row)
+        self.assertIn("operational_continuity_score", row)
 
 
 if __name__ == "__main__":
