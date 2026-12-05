@@ -45,6 +45,44 @@ DECIMAL_RANGES = {
 
 DERIVED_FIELDS = ("revenue_loss_outlier",)
 
+BOOLEAN_FIELDS = (
+    "has_backup_supplier",
+    "permanent_supplier_change",
+)
+
+CATEGORY_VALUES = {
+    "disruption_type": (
+        "Cyber Attack",
+        "Factory Incident",
+        "Geopolitical",
+        "Labor Strike",
+        "Natural Disaster",
+        "Port Congestion",
+    ),
+    "industry": (
+        "Aerospace",
+        "Automotive",
+        "Consumer Goods",
+        "Electronics",
+        "Pharmaceuticals",
+    ),
+    "supplier_region": (
+        "Africa/Middle East",
+        "Asia-Pacific",
+        "Europe",
+        "North America",
+        "South America",
+    ),
+    "supplier_size": ("Large", "Medium", "Small"),
+    "response_type": (
+        "Alternative Supplier",
+        "Combined Strategy",
+        "Customer Delay",
+        "Inventory Buffer",
+        "Production Reroute",
+    ),
+}
+
 # Preprocessing feature catalog:
 # 24 category indicators, 2 boolean indicators, 10 numeric transforms,
 # 8 ratio/interaction features, 8 ordinal/bucket features, and 10 risk features.
@@ -105,44 +143,6 @@ DERIVED_FIELDS = (
     + ORDINAL_DERIVED_FIELDS
     + RISK_DERIVED_FIELDS
 )
-
-BOOLEAN_FIELDS = (
-    "has_backup_supplier",
-    "permanent_supplier_change",
-)
-
-CATEGORY_VALUES = {
-    "disruption_type": (
-        "Cyber Attack",
-        "Factory Incident",
-        "Geopolitical",
-        "Labor Strike",
-        "Natural Disaster",
-        "Port Congestion",
-    ),
-    "industry": (
-        "Aerospace",
-        "Automotive",
-        "Consumer Goods",
-        "Electronics",
-        "Pharmaceuticals",
-    ),
-    "supplier_region": (
-        "Africa/Middle East",
-        "Asia-Pacific",
-        "Europe",
-        "North America",
-        "South America",
-    ),
-    "supplier_size": ("Large", "Medium", "Small"),
-    "response_type": (
-        "Alternative Supplier",
-        "Combined Strategy",
-        "Customer Delay",
-        "Inventory Buffer",
-        "Production Reroute",
-    ),
-}
 
 BOOLEAN_VALUES = {
     "true": "True",
@@ -263,8 +263,14 @@ def _normalize_record(record):
         except ValueError as error:
             errors.append("{}: {}".format(field, error))
 
+    response = numeric_values.get("response_time_days")
     partial = numeric_values.get("partial_recovery_days")
     full = numeric_values.get("full_recovery_days")
+    if response is not None and partial is not None and response > partial:
+        errors.append(
+            "partial_recovery_days: must be greater than or equal to "
+            "response_time_days"
+        )
     if partial is not None and full is not None and full < partial:
         errors.append(
             "full_recovery_days: must be greater than or equal to "
