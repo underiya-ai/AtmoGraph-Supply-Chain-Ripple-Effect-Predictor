@@ -134,6 +134,26 @@ class PreprocessCsvTests(unittest.TestCase):
             row = next(csv.DictReader(rejected_file))
         self.assertIn("response_time_days", row["errors"])
 
+    def test_rejects_response_day_after_full_recovery_when_partial_is_missing(self):
+        invalid = dict(VALID_ROW)
+        invalid["response_time_days"] = "120"
+        invalid["partial_recovery_days"] = ""
+        invalid["full_recovery_days"] = "97"
+        self.write_rows([invalid])
+
+        report = self.run_pipeline()
+
+        self.assertEqual(report["rejected_rows"], 1)
+        self.assertEqual(
+            report["error_counts"]["full_recovery_days"],
+            1,
+        )
+        with (self.root / "clean_rejected.csv").open(
+            encoding="utf-8", newline=""
+        ) as rejected_file:
+            row = next(csv.DictReader(rejected_file))
+        self.assertIn("response_time_days", row["errors"])
+
     def test_fails_fast_for_missing_required_headers(self):
         self.write_rows([VALID_ROW], headers=FIELDS[:-1])
 

@@ -271,6 +271,11 @@ def _normalize_record(record):
             "partial_recovery_days: must be greater than or equal to "
             "response_time_days"
         )
+    if response is not None and full is not None and response > full:
+        errors.append(
+            "full_recovery_days: must be greater than or equal to "
+            "response_time_days"
+        )
     if partial is not None and full is not None and full < partial:
         errors.append(
             "full_recovery_days: must be greater than or equal to "
