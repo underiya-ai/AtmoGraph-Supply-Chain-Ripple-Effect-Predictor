@@ -141,6 +141,9 @@ OPERATIONAL_DERIVED_FIELDS = (
     "full_recovery_load",
     "impact_per_recovery_day",
     "recovery_pressure_score",
+    "response_buffer_days",
+    "revenue_exposure_per_day",
+    "recovery_resilience_score",
 )
 DERIVED_FIELDS = (
     ("revenue_loss_outlier",)
@@ -475,6 +478,22 @@ def _derive_features(cleaned, outlier_lower_bound, outlier_upper_bound):
             + min(full_days / 2.0, 40.0)
             + (15.0 if not backup else 0.0),
         ),
+        ".15g",
+    )
+    derived["response_buffer_days"] = str(partial_days - response_days)
+    derived["revenue_exposure_per_day"] = format(
+        revenue / full_days if full_days else revenue,
+        ".15g",
+    )
+    resilience_score = (
+        (25.0 if backup else 0.0)
+        + (10.0 if not permanent_change else 0.0)
+        + ((tier - 1) * 5.0)
+        + min(response_days * 2.0, 20.0)
+        - min(full_days / 10.0, 30.0)
+    )
+    derived["recovery_resilience_score"] = format(
+        max(0.0, min(100.0, 100.0 - resilience_score)),
         ".15g",
     )
 
