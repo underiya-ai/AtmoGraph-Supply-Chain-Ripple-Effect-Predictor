@@ -12,6 +12,7 @@ from datetime import datetime
 from pathlib import Path
 
 from data_preprocessing import preprocess_csv
+from visualize_data_preprocessing import generate_preprocessing_graphs
 
 
 class AtmoGraph:
@@ -1252,6 +1253,34 @@ class AtmoGraph:
         print("Quality report:", report["report_file"])
         print("========================================")
 
+    def visualize_preprocessing(self):
+        cleaned = input(
+            "Cleaned CSV "
+            "[datasets/processed/supply_chain_disruption_recovery_clean.csv]: "
+        ).strip()
+        cleaned = cleaned or (
+            "datasets/processed/supply_chain_disruption_recovery_clean.csv"
+        )
+        cleaned_path = Path(cleaned)
+        report_path = cleaned_path.with_name(
+            cleaned_path.stem + "_report.json"
+        )
+        output_path = cleaned_path.with_name(
+            cleaned_path.stem + "_graphs.png"
+        )
+
+        try:
+            output = generate_preprocessing_graphs(
+                cleaned_path,
+                report_path,
+                output_path,
+            )
+        except (OSError, csv.Error, json.JSONDecodeError, ValueError) as error:
+            print("Preprocessing visualization failed:", error)
+            return
+
+        print("Preprocessing graphs saved to:", output)
+
     def export_dashboard_json(self):
         filename = Path("atmograph_dashboard.json")
         payload = self.dashboard_data()
@@ -1375,6 +1404,7 @@ def main():
         45: system.predict_ripple_effect,
         46: system.export_dashboard_json,
         47: system.preprocess_dataset,
+        48: system.visualize_preprocessing,
     }
 
     while True:
@@ -1430,6 +1460,7 @@ def main():
 45. Predict Disruption Ripple Effect
 46. Export Dashboard Data (JSON)
 47. Preprocess Disruption Dataset
+48. Visualize Preprocessed Dataset
  0. Exit
 
 ====================================================

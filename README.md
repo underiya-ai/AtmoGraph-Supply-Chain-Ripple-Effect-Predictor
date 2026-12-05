@@ -75,6 +75,19 @@ python data_preprocessing.py --input path/to/source.csv --output path/to/clean.c
 The `--rejects` and `--report` options can override the default companion file
 paths. Invalid rows are reported rather than silently discarded.
 
+Preprocessing graphs
+
+Choose option 48 in the Python menu to visualize the cleaned disruption
+dataset. The dashboard includes row quality, industry distribution, numeric
+feature distributions, and the most frequent category in key fields.
+
+The visualization can also be generated without the interactive menu:
+
+```text
+python visualize_data_preprocessing.py
+python visualize_data_preprocessing.py --cleaned path/to/clean.csv --output path/to/graphs.png
+```
+
 Browser dashboard
 
 Open `index.html` in a browser to explore the interactive dashboard. Search or
