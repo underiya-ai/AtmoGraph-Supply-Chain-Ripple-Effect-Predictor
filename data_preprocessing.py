@@ -147,6 +147,7 @@ OPERATIONAL_DERIVED_FIELDS = (
     "impact_weighted_revenue",
     "loss_per_recovery_day",
     "operational_continuity_score",
+    "severity_adjusted_revenue_loss",
 )
 DERIVED_FIELDS = (
     ("revenue_loss_outlier",)
@@ -516,6 +517,10 @@ def _derive_features(cleaned, outlier_lower_bound, outlier_upper_bound):
     )
     derived["operational_continuity_score"] = format(
         max(0.0, min(100.0, continuity_score)),
+        ".15g",
+    )
+    derived["severity_adjusted_revenue_loss"] = format(
+        revenue * (severity / 5.0) * (impact / 100.0),
         ".15g",
     )
 
