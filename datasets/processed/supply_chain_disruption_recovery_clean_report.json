@@ -95,6 +95,28 @@
       "percentage": 10.620000000000001,
       "lower_bound": -2985452.1699999995,
       "upper_bound": 5780025.489999999
-    }
+    },
+    "recovery_band": {
+      "counts": {
+        "Low": 18900,
+        "Medium": 51234,
+        "High": 29866
+      },
+      "percentages": {
+        "Low": 18.9,
+        "Medium": 51.234,
+        "High": 29.866
+      },
+      "rules": {
+        "Low": "full_recovery_days < 30",
+        "Medium": "30 <= full_recovery_days <= 90",
+        "High": "full_recovery_days > 90"
+      }
+    },
+    "feature_columns": [
+      "revenue_loss_outlier",
+      "recovery_band"
+    ],
+    "feature_column_count": 2
   }
 }
