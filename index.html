@@ -729,6 +729,118 @@
       .header { padding: 20px 16px; border-radius: 18px; }
       .header-actions { justify-content: flex-start; }
     }
+
+    .gnn-panel { margin-bottom: 22px; }
+    .gnn-overview {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .gnn-metric {
+      display: grid;
+      gap: 6px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(20, 38, 63, 0.88), var(--surface));
+    }
+    .gnn-metric span, .gnn-output > span {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .gnn-metric strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+    .gnn-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .gnn-graph-shell, .gnn-prediction {
+      min-width: 0;
+      margin: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(8, 17, 31, 0.48);
+    }
+    .gnn-graph-scroll { overflow-x: auto; }
+    #gnnGraph { display: block; width: 100%; min-width: 780px; height: auto; }
+    .gnn-edge line {
+      stroke: rgba(125, 160, 198, 0.42);
+      stroke-width: 2;
+      transition: stroke 0.18s ease, stroke-width 0.18s ease;
+    }
+    .gnn-arrowhead { fill: rgba(125, 160, 198, 0.8); }
+    .gnn-edge.is-source-path line { stroke: #67e8f9; stroke-width: 3; }
+    .gnn-edge.is-source-path .gnn-arrowhead { fill: #67e8f9; }
+    .gnn-column-label { fill: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 1.1px; text-anchor: middle; }
+    .gnn-node { cursor: default; }
+    .gnn-node.is-selectable { cursor: pointer; }
+    .gnn-node rect { fill: #14243b; stroke: rgba(148, 173, 205, 0.45); stroke-width: 1.5; }
+    .gnn-node.is-selectable:hover rect { stroke: #a5f3fc; stroke-width: 2.5; }
+    .gnn-node.is-selectable:focus rect { stroke: #f8fafc; stroke-width: 3; }
+    .gnn-node.is-source rect { fill: #0c3d56; stroke: #67e8f9; stroke-width: 3; }
+    .gnn-node.is-high-risk rect { stroke: #fb7185; }
+    .gnn-node-name { fill: #edf4ff; font-size: 11px; font-weight: 700; text-anchor: middle; }
+    .gnn-node-meta { fill: #9db0c9; font-size: 9px; text-anchor: middle; }
+    .gnn-node.is-source .gnn-node-meta { fill: #a5f3fc; }
+    .gnn-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; color: var(--muted); font-size: 0.72rem; }
+    .gnn-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .gnn-legend-dot { width: 9px; height: 9px; border-radius: 50%; background: #64748b; }
+    .gnn-legend-dot.source { background: #67e8f9; }
+    .gnn-legend-dot.baseline { background: #fb7185; }
+    .gnn-prediction h3 { margin: 3px 0 7px; font-size: 1.15rem; }
+    .gnn-kicker { margin: 0; color: #67e8f9; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; }
+    .gnn-fields { display: grid; gap: 13px; margin-top: 17px; }
+    .gnn-fields label { display: flex; justify-content: space-between; gap: 12px; }
+    .gnn-fields output { color: var(--accent); font-weight: 700; }
+    .gnn-run-button { margin-top: 16px; }
+    .gnn-output {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 16px;
+      border: 1px solid rgba(103, 232, 249, 0.24);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(8, 145, 178, 0.12), rgba(30, 41, 59, 0.62));
+    }
+    .gnn-output strong { color: #a5f3fc; font-size: 2.1rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .gnn-output small { color: var(--muted); line-height: 1.5; }
+    .gnn-meter-track { height: 7px; overflow: hidden; border-radius: 999px; background: rgba(148, 163, 184, 0.18); }
+    .gnn-meter { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #34d399, #67e8f9, #fb7185); transition: width 0.22s ease; }
+    .gnn-quality { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 0; }
+    .gnn-quality div { padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
+    .gnn-quality dt { color: var(--muted); font-size: 0.68rem; }
+    .gnn-quality dd { margin: 4px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .gnn-limitation { margin: 14px 0 0; padding: 11px 13px; border-left: 3px solid #fbbf24; border-radius: 0 9px 9px 0; background: rgba(251, 191, 36, 0.07); color: var(--muted); font-size: 0.76rem; line-height: 1.55; }
+    body[data-theme="light"] .gnn-metric,
+    body[data-theme="light"] .gnn-graph-shell,
+    body[data-theme="light"] .gnn-prediction { background: rgba(248, 250, 252, 0.88); }
+    body[data-theme="light"] .gnn-node rect { fill: #e2e8f0; }
+    body[data-theme="light"] .gnn-node.is-source rect { fill: #cffafe; }
+    body[data-theme="light"] .gnn-arrowhead { fill: #64748b; }
+    body[data-theme="light"] .gnn-edge.is-source-path .gnn-arrowhead { fill: #087e9a; }
+    body[data-theme="light"] .gnn-node-name { fill: #172033; }
+    body[data-theme="light"] .gnn-node-meta { fill: #526179; }
+    body[data-theme="light"] .gnn-node.is-source .gnn-node-meta { fill: #087e9a; }
+    body[data-theme="light"] .gnn-output { background: linear-gradient(145deg, rgba(207, 250, 254, 0.65), rgba(248, 250, 252, 0.9)); }
+    body[data-theme="light"] .gnn-output strong { color: #087e9a; }
+
+    @media (max-width: 860px) {
+      .gnn-workspace { grid-template-columns: 1fr; }
+      .gnn-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .gnn-overview { gap: 8px; }
+      .gnn-metric { padding: 11px; }
+      .gnn-metric strong { font-size: 1.1rem; }
+      .gnn-graph-shell, .gnn-prediction { padding: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -792,6 +904,68 @@
         <div class="stat-label">Avg. Vulnerability</div>
         <div class="stat-value" id="averageVulnerability">0%</div>
         <div class="stat-hint">Configured company baseline</div>
+      </div>
+    </section>
+
+    <section class="panel gnn-panel" aria-labelledby="gnnPanelTitle">
+      <div class="panel-header">
+        <span class="panel-title"><span class="panel-icon" aria-hidden="true">⌁</span><span id="gnnPanelTitle">Preprocessed Network · GNN Impact Lab</span></span>
+        <span class="panel-caption">Trained production-impact model</span>
+      </div>
+      <div class="panel-body">
+        <div class="gnn-overview" aria-label="Training dataset overview">
+          <div class="gnn-metric"><span>Training events</span><strong id="gnnTrainingCount">Loading…</strong></div>
+          <div class="gnn-metric"><span>Network nodes</span><strong id="gnnNodeCount">—</strong></div>
+          <div class="gnn-metric"><span>Supply links</span><strong id="gnnEdgeCount">—</strong></div>
+          <div class="gnn-metric"><span>Average observed impact</span><strong id="gnnMeanImpact">—</strong></div>
+        </div>
+        <div class="gnn-workspace">
+          <figure class="gnn-graph-shell">
+            <figcaption class="map-caption">Preprocessed supply-chain topology · choose a highlighted supplier to set the model source.</figcaption>
+            <div class="gnn-graph-scroll">
+              <svg id="gnnGraph" viewBox="0 0 1060 420" role="group" aria-label="Preprocessed supply-chain graph with GNN source selection"></svg>
+            </div>
+            <div class="gnn-legend" aria-label="Graph legend">
+              <span><i class="gnn-legend-dot source"></i>Historical impact source</span>
+              <span><i class="gnn-legend-dot context"></i>Topology context</span>
+              <span><i class="gnn-legend-dot baseline"></i>Recorded baseline risk</span>
+            </div>
+          </figure>
+          <div class="gnn-prediction">
+            <p class="gnn-kicker">Two-layer graph convolution · regression</p>
+            <h3>Estimate production impact</h3>
+            <p class="section-note">The trained model combines event severity and type with supplier attributes and neighboring graph structure.</p>
+            <div class="gnn-fields">
+              <div class="control-field">
+                <label for="gnnSourceNode">Impacted supplier</label>
+                <select class="inline-control" id="gnnSourceNode"></select>
+              </div>
+              <div class="control-field">
+                <label for="gnnDisruptionType">Disruption type</label>
+                <select class="inline-control" id="gnnDisruptionType"></select>
+              </div>
+              <div class="control-field">
+                <label for="gnnSeverity">Disruption severity <output id="gnnSeverityOutput" for="gnnSeverity">3 / 5</output></label>
+                <input id="gnnSeverity" type="range" min="1" max="5" step="1" value="3" />
+              </div>
+            </div>
+            <button class="gnn-run-button" id="runGnnButton" type="button">Run GNN estimate</button>
+            <p class="notice" id="gnnNotice" role="status" aria-live="polite">Loading the trained GNN model…</p>
+            <div class="gnn-output" aria-live="polite">
+              <span>Predicted production impact</span>
+              <strong id="gnnImpactValue">—</strong>
+              <div class="gnn-meter-track" role="img" aria-label="Predicted production impact">
+                <div class="gnn-meter" id="gnnImpactMeter"></div>
+              </div>
+              <small id="gnnPredictionSource">Select a trained supplier source to begin.</small>
+            </div>
+            <dl class="gnn-quality">
+              <div><dt>Held-out GNN MAE</dt><dd id="gnnTestMae">—</dd></div>
+              <div><dt>Mean-only baseline MAE</dt><dd id="gnnBaselineMae">—</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="gnn-limitation">Historical labels are available for three supplier nodes. The remaining nodes show real network topology and recorded baseline risk only; they are not trained node-level forecasts. Held-out metrics use event rows from those same suppliers and do not establish generalization to unseen suppliers or future events.</p>
       </div>
     </section>
 
@@ -923,6 +1097,7 @@
     </footer>
   </main>
 
+  <script src="./gnn_impact_model.js"></script>
   <script>
     const graph = {
       Supplier_A: ["Manufacturer"],
@@ -937,6 +1112,7 @@
     const STORAGE_KEY = "atmograph-dashboard-v1";
     const HISTORY_LIMIT = 50;
     const companies = Object.keys(graph);
+    const gnnModel = window.ATMO_GNN_MODEL || null;
     const companyDetails = Object.fromEntries(companies.map((company) => [company, {
       status: "Active",
       inventory: 100,
@@ -966,6 +1142,254 @@
     const historySearch = $("historySearch");
     const historyFilter = $("historyFilter");
     const scenarioNotice = $("scenarioNotice");
+
+    function setGnnNotice(message, isError = false) {
+      const notice = $("gnnNotice");
+      notice.textContent = message;
+      notice.dataset.kind = isError ? "error" : "success";
+    }
+
+    function svgElement(tag, attributes = {}) {
+      const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attributes).forEach(([name, value]) => {
+        element.setAttribute(name, String(value));
+      });
+      return element;
+    }
+
+    function renderGnnGraph(sourceId) {
+      const svg = $("gnnGraph");
+      const nodes = gnnModel.nodes;
+      const nodeById = Object.fromEntries(nodes.map((node) => [node.id, node]));
+      const stageOrder = ["Port", "Supplier", "Factory", "Warehouse", "Retailer"];
+      const stages = stageOrder.filter((stage) => nodes.some((node) => node.type === stage));
+      const positions = {};
+      svg.replaceChildren();
+
+      const definitions = svgElement("defs");
+      const arrowhead = svgElement("marker", {
+        id: "gnnArrowhead",
+        markerWidth: 7,
+        markerHeight: 7,
+        refX: 6,
+        refY: 3.5,
+        orient: "auto",
+        markerUnits: "strokeWidth",
+        viewBox: "0 0 7 7"
+      });
+      arrowhead.appendChild(svgElement("path", {
+        d: "M0 0 L7 3.5 L0 7 Z",
+        class: "gnn-arrowhead"
+      }));
+      definitions.appendChild(arrowhead);
+      svg.appendChild(definitions);
+
+      stages.forEach((stage, stageIndex) => {
+        const x = stages.length === 1 ? 530 : 95 + stageIndex * (870 / (stages.length - 1));
+        const stageNodes = nodes.filter((node) => node.type === stage);
+        svg.appendChild(svgElement("text", {
+          x, y: 30, class: "gnn-column-label"
+        })).textContent = stage.toUpperCase();
+        stageNodes.forEach((node, nodeIndex) => {
+          positions[node.id] = {
+            x,
+            y: 92 + ((nodeIndex + 1) * 270) / (stageNodes.length + 1)
+          };
+        });
+      });
+
+      gnnModel.edges.forEach((edge) => {
+        const start = positions[edge.source];
+        const end = positions[edge.target];
+        if (!start || !end) return;
+        const isAdjacent = edge.source === sourceId || edge.target === sourceId;
+        const direction = end.x >= start.x ? 1 : -1;
+        const group = svgElement("g", {
+          class: `gnn-edge${isAdjacent ? " is-source-path" : ""}`
+        });
+        const line = svgElement("line", {
+          x1: start.x + direction * 72,
+          y1: start.y,
+          x2: end.x - direction * 72,
+          y2: end.y,
+          "marker-end": "url(#gnnArrowhead)"
+        });
+        const title = svgElement("title");
+        title.textContent = `${nodeById[edge.source].name} ${edge.relationship.toLowerCase()} ${nodeById[edge.target].name} · ${edge.lead_time_days} day lead time`;
+        group.append(line, title);
+        svg.appendChild(group);
+      });
+
+      nodes.forEach((node) => {
+        const position = positions[node.id];
+        const isSource = node.id === sourceId;
+        const isSelectable = Object.hasOwn(gnnModel.linked_source_nodes, node.id);
+        const classes = ["gnn-node"];
+        if (isSource) classes.push("is-source");
+        if (isSelectable) classes.push("is-selectable");
+        if (node.risk_level >= 4) classes.push("is-high-risk");
+        const group = svgElement("g", {
+          class: classes.join(" "),
+          transform: `translate(${position.x} ${position.y})`,
+          "data-node-id": node.id
+        });
+        if (isSelectable) {
+          group.setAttribute("role", "button");
+          group.setAttribute("tabindex", "0");
+          group.setAttribute("aria-label", `${node.name}, mapped historical source. Select for GNN estimate.`);
+          group.setAttribute("aria-pressed", String(isSource));
+          group.dataset.sourceSelectable = "true";
+        } else {
+          group.setAttribute("aria-label", `${node.name}, topology context only; no linked impact labels.`);
+        }
+        const title = svgElement("title");
+        title.textContent = `${node.name} · ${node.industry} · ${node.city}, ${node.country} · baseline risk ${node.risk_level}/5 · capacity ${node.capacity_units.toLocaleString()} units`;
+        group.appendChild(title);
+        group.appendChild(svgElement("rect", {
+          x: -72, y: -25, width: 144, height: 50, rx: 12
+        }));
+        const name = svgElement("text", { x: 0, y: -4, class: "gnn-node-name" });
+        name.textContent = node.name;
+        const meta = svgElement("text", { x: 0, y: 13, class: "gnn-node-meta" });
+        meta.textContent = `${node.type} · ${node.city} · risk ${node.risk_level}/5`;
+        group.append(name, meta);
+        svg.appendChild(group);
+      });
+    }
+
+    function applyGnnLinear(input, transform) {
+      return transform.weight.map((weights, outputIndex) => {
+        let value = transform.bias[outputIndex] || 0;
+        weights.forEach((weight, inputIndex) => {
+          value += weight * input[inputIndex];
+        });
+        return value;
+      });
+    }
+
+    function applyGnnLayer(features, layer) {
+      const aggregated = gnnModel.adjacency.map((neighbors) => {
+        const result = new Array(features[0].length).fill(0);
+        neighbors.forEach((weight, sourceIndex) => {
+          if (!weight) return;
+          features[sourceIndex].forEach((value, featureIndex) => {
+            result[featureIndex] += weight * value;
+          });
+        });
+        return result;
+      });
+      return features.map((nodeFeatures, nodeIndex) => {
+        const own = applyGnnLinear(nodeFeatures, layer.self);
+        const neighbor = applyGnnLinear(aggregated[nodeIndex], layer.neighbor);
+        return own.map((value, index) => Math.max(0, value + neighbor[index]));
+      });
+    }
+
+    function runGnnPrediction() {
+      if (!gnnModel) {
+        setGnnNotice("The trained GNN model file is unavailable. Run train_impact_gnn.py to generate it.", true);
+        return;
+      }
+      const sourceId = $("gnnSourceNode").value;
+      const eventType = $("gnnDisruptionType").value;
+      const severity = Number($("gnnSeverity").value);
+      const sourceIndex = gnnModel.nodes.findIndex((node) => node.id === sourceId);
+      const eventTypeIndex = gnnModel.event_types.indexOf(eventType);
+      if (sourceIndex < 0 || eventTypeIndex < 0 || !Number.isInteger(severity) || severity < 1 || severity > 5) {
+        setGnnNotice("Select a trained supplier, disruption type, and severity from 1 to 5.", true);
+        return;
+      }
+
+      const eventFeatures = new Array(gnnModel.event_feature_names.length).fill(0);
+      eventFeatures[eventTypeIndex] = 1;
+      eventFeatures[gnnModel.event_types.length] = severity / 5;
+      eventFeatures[gnnModel.event_types.length + 1] = 1;
+      const nodeFeatures = gnnModel.nodes.map((node) =>
+        node.features.concat(new Array(eventFeatures.length).fill(0))
+      );
+      nodeFeatures[sourceIndex].splice(
+        gnnModel.node_feature_names.length,
+        eventFeatures.length,
+        ...eventFeatures
+      );
+      const hidden1 = applyGnnLayer(nodeFeatures, gnnModel.layer1);
+      const hidden2 = applyGnnLayer(hidden1, gnnModel.layer2);
+      const logit = applyGnnLinear(hidden2[sourceIndex], gnnModel.output)[0];
+      const impact = (1 / (1 + Math.exp(-Math.max(-30, Math.min(30, logit))))) * 100;
+      if (!Number.isFinite(impact)) {
+        setGnnNotice("GNN inference returned an invalid score; check the exported model.", true);
+        return;
+      }
+      const node = gnnModel.nodes[sourceIndex];
+      $("gnnImpactValue").textContent = `${impact.toFixed(1)}%`;
+      $("gnnImpactMeter").style.width = `${Math.max(0, Math.min(100, impact))}%`;
+      $("gnnImpactMeter").setAttribute("aria-label", `Predicted production impact ${impact.toFixed(1)}%`);
+      $("gnnPredictionSource").textContent =
+        `${node.name} · ${node.city}, ${node.country} · ${eventType} · severity ${severity}/5 · ` +
+        `${gnnModel.linked_source_nodes[sourceId].toLocaleString()} historical records. Score applies to this supplier only.`;
+      $("gnnSeverityOutput").textContent = `${severity} / 5`;
+      setGnnNotice("GNN estimate complete. Neighbor features are aggregated through the preprocessed supply graph.");
+      renderGnnGraph(sourceId);
+    }
+
+    function initializeGnnPanel() {
+      if (!gnnModel || gnnModel.version !== 1 || !Array.isArray(gnnModel.nodes) ||
+          !Array.isArray(gnnModel.edges) || !Array.isArray(gnnModel.adjacency)) {
+        ["gnnTrainingCount", "gnnNodeCount", "gnnEdgeCount", "gnnMeanImpact"].forEach((id) => {
+          $(id).textContent = "Unavailable";
+        });
+        ["gnnSourceNode", "gnnDisruptionType", "gnnSeverity", "runGnnButton"].forEach((id) => {
+          $(id).disabled = true;
+        });
+        setGnnNotice("The trained GNN model is missing or invalid. Run train_impact_gnn.py to regenerate it.", true);
+        return;
+      }
+
+      $("gnnTrainingCount").textContent = gnnModel.training_records.toLocaleString();
+      $("gnnNodeCount").textContent = gnnModel.nodes.length.toLocaleString();
+      $("gnnEdgeCount").textContent = gnnModel.edges.length.toLocaleString();
+      $("gnnMeanImpact").textContent = `${gnnModel.mean_impact_pct.toFixed(1)}%`;
+      $("gnnTestMae").textContent = `${gnnModel.test_mae_pct.toFixed(2)}% · ${gnnModel.test_records.toLocaleString()} records`;
+      $("gnnBaselineMae").textContent = `${gnnModel.baseline_test_mae_pct.toFixed(2)}%`;
+
+      Object.entries(gnnModel.linked_source_nodes).forEach(([nodeId, recordCount]) => {
+        const node = gnnModel.nodes.find((entry) => entry.id === nodeId);
+        if (!node) return;
+        const option = document.createElement("option");
+        option.value = nodeId;
+        option.textContent = `${node.name} · ${recordCount.toLocaleString()} records`;
+        $("gnnSourceNode").appendChild(option);
+      });
+      gnnModel.event_types.forEach((eventType) => {
+        const option = document.createElement("option");
+        option.value = eventType;
+        option.textContent = eventType;
+        $("gnnDisruptionType").appendChild(option);
+      });
+      $("gnnSeverity").addEventListener("input", () => {
+        $("gnnSeverityOutput").textContent = `${$("gnnSeverity").value} / 5`;
+      });
+      $("gnnSourceNode").addEventListener("change", runGnnPrediction);
+      $("gnnDisruptionType").addEventListener("change", runGnnPrediction);
+      $("gnnSeverity").addEventListener("change", runGnnPrediction);
+      $("runGnnButton").addEventListener("click", runGnnPrediction);
+      $("gnnGraph").addEventListener("click", (event) => {
+        const node = event.target.closest("[data-source-selectable='true']");
+        if (node) {
+          $("gnnSourceNode").value = node.dataset.nodeId;
+          runGnnPrediction();
+        }
+      });
+      $("gnnGraph").addEventListener("keydown", (event) => {
+        if ((event.key === "Enter" || event.key === " ") &&
+            event.target.matches("[data-source-selectable='true']")) {
+          event.preventDefault();
+          $("gnnSourceNode").value = event.target.dataset.nodeId;
+          runGnnPrediction();
+        }
+      });
+      runGnnPrediction();
+    }
 
     function findAffected(startNodes) {
       const visited = new Set(startNodes);
@@ -1610,6 +2034,7 @@
     renderHistory();
     updateStatCards();
     predictRippleEffect();
+    initializeGnnPanel();
     if (state.storageError) setNotice(state.storageError, true);
   </script>
 </body>

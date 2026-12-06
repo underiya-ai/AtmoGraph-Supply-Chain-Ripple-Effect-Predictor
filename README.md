@@ -88,6 +88,23 @@ python visualize_data_preprocessing.py
 python visualize_data_preprocessing.py --cleaned path/to/clean.csv --output path/to/graphs.png
 ```
 
+Graph neural network impact analysis
+
+Run `python train_impact_gnn.py` to train a two-layer graph-convolution
+regressor using the preprocessed node, edge, and linked disruption datasets.
+Training requires PyTorch and NumPy.
+It predicts production impact from disruption type, severity, supplier
+attributes, and neighboring graph structure, then exports the trained weights
+and graph data to `gnn_impact_model.js`. The browser dashboard loads this file
+locally; rerun the training command after changing the source datasets.
+
+The current linked history contains outcome labels for three supplier nodes.
+Only those suppliers are offered as prediction sources; other graph nodes are
+shown as topology context with recorded baseline risk, not as trained forecasts.
+The model's held-out event split measures performance on similar mapped
+suppliers, not generalization to unseen suppliers or future events. The current
+export reports a 9.20% mean absolute error versus a 14.18% mean-only baseline.
+
 Browser dashboard
 
 Open `index.html` in a browser to explore the interactive dashboard. Search or
