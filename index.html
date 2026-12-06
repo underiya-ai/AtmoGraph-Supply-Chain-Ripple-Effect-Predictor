@@ -6,20 +6,21 @@
   <title>AtmoGraph Supply Chain Ripple Effect Predictor</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #111827;
-      --panel-2: #1f2937;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --text: #e5eefb;
-      --muted: #a5b4cf;
-      --line: rgba(148, 163, 184, 0.25);
-      --shadow: 0 18px 30px rgba(15, 23, 42, 0.35);
-      --surface: rgba(17, 24, 39, 0.9);
-      --surface-raised: rgba(31, 41, 55, 0.9);
-      --radius: 18px;
+      --bg: #08111f;
+      --panel: #101b2f;
+      --panel-2: #18263c;
+      --accent: #67e8f9;
+      --accent-2: #34d399;
+      --warning: #fbbf24;
+      --danger: #fb7185;
+      --text: #edf4ff;
+      --muted: #9db0c9;
+      --line: rgba(148, 173, 205, 0.2);
+      --shadow: 0 24px 60px rgba(2, 8, 23, 0.32);
+      --surface: rgba(15, 27, 47, 0.88);
+      --surface-raised: rgba(25, 41, 65, 0.82);
+      --header-surface: linear-gradient(115deg, rgba(18, 38, 64, 0.98), rgba(13, 24, 43, 0.88));
+      --radius: 20px;
     }
 
     * { box-sizing: border-box; }
@@ -27,7 +28,10 @@
     body {
       margin: 0;
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #020817, #0f172a 45%, #111827);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(34, 211, 238, 0.12), transparent 34rem),
+        radial-gradient(ellipse at 88% 12%, rgba(99, 102, 241, 0.13), transparent 38rem),
+        linear-gradient(145deg, #050b16, #0b1424 54%, #101a2b);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
@@ -54,6 +58,11 @@
       font-size: clamp(2rem, 4vw, 3rem);
       letter-spacing: 0.04em;
       line-height: 1.05;
+      width: fit-content;
+      color: #f8fbff;
+      background: linear-gradient(100deg, #ffffff 12%, #b9f4ff 58%, #a5b4fc);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .eyebrow {
@@ -543,6 +552,7 @@
       --surface-raised: rgba(241, 245, 249, 0.95);
       --panel-2: #e2e8f0;
       --shadow: 0 14px 28px rgba(30, 41, 59, 0.1);
+      --header-surface: linear-gradient(115deg, rgba(255, 255, 255, 0.98), rgba(235, 246, 255, 0.96));
       background: linear-gradient(135deg, #e8f4fb, #f8fafc 52%, #e2e8f0);
     }
     body[data-theme="light"] .company-card,
@@ -597,6 +607,127 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+
+    .header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 26px 30px;
+      border: 1px solid rgba(103, 232, 249, 0.16);
+      border-radius: 24px;
+      background: var(--header-surface);
+      box-shadow: var(--shadow);
+    }
+
+    .header::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), #818cf8, transparent);
+      content: "";
+    }
+
+    .header::after {
+      position: absolute;
+      z-index: -1;
+      top: -150px;
+      right: 12%;
+      width: 360px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(34, 211, 238, 0.14), transparent 68%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .brand-copy, .header-actions { position: relative; z-index: 1; }
+    .brand-copy { gap: 10px; }
+    .eyebrow { color: #7de8f7; }
+    .subtitle { max-width: 62ch; font-size: 1rem; }
+    .tag {
+      background: rgba(34, 211, 238, 0.1);
+      border-color: rgba(103, 232, 249, 0.28);
+      color: #a5f3fc;
+    }
+
+    .stat-card {
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(103, 232, 249, 0.08), transparent 52%),
+        var(--surface);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .stat-card::before { width: 4px; }
+    .stat-label { font-weight: 700; }
+    .stat-value { color: #f8fbff; }
+    .panel { backdrop-filter: blur(16px); }
+    .panel-header {
+      background: linear-gradient(100deg, var(--surface-raised), rgba(20, 34, 55, 0.56));
+    }
+    .panel-icon {
+      border: 1px solid rgba(103, 232, 249, 0.12);
+      color: #8be9f5;
+    }
+    .company-card {
+      background: linear-gradient(145deg, rgba(20, 34, 56, 0.96), rgba(12, 22, 39, 0.94));
+    }
+    .network-map {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.1), transparent 64%),
+        rgba(8, 17, 31, 0.7);
+    }
+    .inline-control, select {
+      background-color: rgba(8, 17, 31, 0.86);
+      border-color: rgba(148, 173, 205, 0.24);
+    }
+    button { box-shadow: 0 8px 18px rgba(2, 8, 23, 0.18); }
+    .button-secondary, .button-quiet, .preset-button { box-shadow: none; }
+    .button-secondary:hover, .button-quiet:hover, .preset-button:hover {
+      border-color: rgba(103, 232, 249, 0.5);
+    }
+    .result-item, .history-item { backdrop-filter: blur(10px); }
+    .status-dot { background: #34d399; }
+
+    body[data-theme="light"] .header {
+      border-color: rgba(56, 189, 248, 0.2);
+    }
+    body[data-theme="light"] .eyebrow { color: #087e9a; }
+    body[data-theme="light"] h1 {
+      background-image: linear-gradient(100deg, #10243b 10%, #087e9a 62%, #4f46e5);
+    }
+    body[data-theme="light"] .tag {
+      background: rgba(14, 165, 193, 0.08);
+      border-color: rgba(8, 126, 154, 0.24);
+      color: #087e9a;
+    }
+    body[data-theme="light"] .stat-card {
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(56, 189, 248, 0.1), transparent 52%),
+        var(--surface);
+    }
+    body[data-theme="light"] .stat-value { color: #172033; }
+    body[data-theme="light"] .panel-header {
+      background: linear-gradient(100deg, var(--surface-raised), rgba(224, 242, 254, 0.5));
+    }
+    body[data-theme="light"] .company-card {
+      background: linear-gradient(145deg, #ffffff, #f1f7fc);
+    }
+    body[data-theme="light"] .network-map {
+      background: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.08), transparent 64%), #f8fafc;
+    }
+    body[data-theme="light"] .inline-control,
+    body[data-theme="light"] select { background-color: #f8fafc; }
+
+    @media (max-width: 860px) {
+      .header { padding: 24px; }
+    }
+
+    @media (max-width: 520px) {
+      .header { padding: 20px 16px; border-radius: 18px; }
+      .header-actions { justify-content: flex-start; }
     }
   </style>
 </head>
