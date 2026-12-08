@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AtmoGraph ripple viewer</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; color: #212529; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  #info { color: #495057; font-size: 14px; margin-bottom: 10px; }
+  #bar { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+  #day { width: 320px; }
+  button { padding: 6px 14px; cursor: pointer; }
+  .legend span { display: inline-block; margin-right: 14px; font-size: 13px; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 4px;
+         vertical-align: middle; border: 1px solid #495057; }
+  svg { border: 1px solid #dee2e6; background: white; max-width: 100%; }
+  #tip { position: fixed; background: #212529; color: white; padding: 8px 10px; border-radius: 4px;
+         font-size: 12px; pointer-events: none; display: none; max-width: 300px; }
+  #note { color: #868e96; font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<div id="info"></div>
+<div id="bar">
+  <label for="day">Day:</label>
+  <input id="day" type="range" min="0" max="3" step="1" value="0">
+  <b id="dayLabel"></b>
+  <button id="play">Play</button>
+</div>
+<div class="legend">
+  <span><i class="dot" style="background:#c0392b"></i>Disrupted</span>
+  <span><i class="dot" style="background:#e8590c"></i>HIGH</span>
+  <span><i class="dot" style="background:#f59f00"></i>MEDIUM</span>
+  <span><i class="dot" style="background:#ffe066"></i>LOW</span>
+  <span><i class="dot" style="background:#b2f2bb"></i>Recovered</span>
+  <span><i class="dot" style="background:#ced4da"></i>Not affected</span>
+</div>
+<svg id="chart"></svg>
+<div id="tip"></div>
+<div id="note">Synthetic network; disruption values come from the real dataset. The ripple and recovery are rule-based estimates, not a trained model.</div>
+
+<script>
+const DATA = {"title": "Aerospace: ripple from Aerospace Supplier (Africa/Middle East, Tier 2)", "source": "SUP-I1-R1-T2", "start_impact": 31.01, "recovery_days": 70.6, "column_titles": ["Tier 4", "Tier 3", "Tier 2", "Tier 1", "Factory", "Warehouse", "Retailer"], "nodes": [{"id": "FAC-I1-1", "name": "Aerospace Factory 1", "type": "factory", "region": "Africa/Middle East", "col": 4, "label": "FAC-1"}, {"id": "FAC-I1-2", "name": "Aerospace Factory 2", "type": "factory", "region": "Asia-Pacific", "col": 4, "label": "FAC-2"}, {"id": "RET-I1-1", "name": "Aerospace Retailer 1", "type": "retailer", "region": "Africa/Middle East", "col": 6, "label": "RET-1"}, {"id": "RET-I1-2", "name": "Aerospace Retailer 2", "type": "retailer", "region": "Asia-Pacific", "col": 6, "label": "RET-2"}, {"id": "RET-I1-3", "name": "Aerospace Retailer 3", "type": "retailer", "region": "Europe", "col": 6, "label": "RET-3"}, {"id": "RET-I1-4", "name": "Aerospace Retailer 4", "type": "retailer", "region": "North America", "col": 6, "label": "RET-4"}, {"id": "RET-I1-5", "name": "Aerospace Retailer 5", "type": "retailer", "region": "South America", "col": 6, "label": "RET-5"}, {"id": "SUP-I1-R1-T1", "name": "Aerospace Supplier (Africa/Middle East, Tier 1)", "type": "supplier", "region": "Africa/Middle East", "col": 3, "label": "R1-T1"}, {"id": "SUP-I1-R1-T2", "name": "Aerospace Supplier (Africa/Middle East, Tier 2)", "type": "supplier", "region": "Africa/Middle East", "col": 2, "label": "R1-T2"}, {"id": "SUP-I1-R1-T3", "name": "Aerospace Supplier (Africa/Middle East, Tier 3)", "type": "supplier", "region": "Africa/Middle East", "col": 1, "label": "R1-T3"}, {"id": "SUP-I1-R1-T4", "name": "Aerospace Supplier (Africa/Middle East, Tier 4)", "type": "supplier", "region": "Africa/Middle East", "col": 0, "label": "R1-T4"}, {"id": "SUP-I1-R2-T1", "name": "Aerospace Supplier (Asia-Pacific, Tier 1)", "type": "supplier", "region": "Asia-Pacific", "col": 3, "label": "R2-T1"}, {"id": "SUP-I1-R2-T2", "name": "Aerospace Supplier (Asia-Pacific, Tier 2)", "type": "supplier", "region": "Asia-Pacific", "col": 2, "label": "R2-T2"}, {"id": "SUP-I1-R2-T3", "name": "Aerospace Supplier (Asia-Pacific, Tier 3)", "type": "supplier", "region": "Asia-Pacific", "col": 1, "label": "R2-T3"}, {"id": "SUP-I1-R2-T4", "name": "Aerospace Supplier (Asia-Pacific, Tier 4)", "type": "supplier", "region": "Asia-Pacific", "col": 0, "label": "R2-T4"}, {"id": "SUP-I1-R3-T1", "name": "Aerospace Supplier (Europe, Tier 1)", "type": "supplier", "region": "Europe", "col": 3, "label": "R3-T1"}, {"id": "SUP-I1-R3-T2", "name": "Aerospace Supplier (Europe, Tier 2)", "type": "supplier", "region": "Europe", "col": 2, "label": "R3-T2"}, {"id": "SUP-I1-R3-T3", "name": "Aerospace Supplier (Europe, Tier 3)", "type": "supplier", "region": "Europe", "col": 1, "label": "R3-T3"}, {"id": "SUP-I1-R3-T4", "name": "Aerospace Supplier (Europe, Tier 4)", "type": "supplier", "region": "Europe", "col": 0, "label": "R3-T4"}, {"id": "SUP-I1-R4-T1", "name": "Aerospace Supplier (North America, Tier 1)", "type": "supplier", "region": "North America", "col": 3, "label": "R4-T1"}, {"id": "SUP-I1-R4-T2", "name": "Aerospace Supplier (North America, Tier 2)", "type": "supplier", "region": "North America", "col": 2, "label": "R4-T2"}, {"id": "SUP-I1-R4-T3", "name": "Aerospace Supplier (North America, Tier 3)", "type": "supplier", "region": "North America", "col": 1, "label": "R4-T3"}, {"id": "SUP-I1-R4-T4", "name": "Aerospace Supplier (North America, Tier 4)", "type": "supplier", "region": "North America", "col": 0, "label": "R4-T4"}, {"id": "SUP-I1-R5-T1", "name": "Aerospace Supplier (South America, Tier 1)", "type": "supplier", "region": "South America", "col": 3, "label": "R5-T1"}, {"id": "SUP-I1-R5-T2", "name": "Aerospace Supplier (South America, Tier 2)", "type": "supplier", "region": "South America", "col": 2, "label": "R5-T2"}, {"id": "SUP-I1-R5-T3", "name": "Aerospace Supplier (South America, Tier 3)", "type": "supplier", "region": "South America", "col": 1, "label": "R5-T3"}, {"id": "SUP-I1-R5-T4", "name": "Aerospace Supplier (South America, Tier 4)", "type": "supplier", "region": "South America", "col": 0, "label": "R5-T4"}, {"id": "WH-I1-1", "name": "Aerospace Warehouse 1", "type": "warehouse", "region": "Africa/Middle East", "col": 5, "label": "WH-1"}, {"id": "WH-I1-2", "name": "Aerospace Warehouse 2", "type": "warehouse", "region": "Asia-Pacific", "col": 5, "label": "WH-2"}, {"id": "WH-I1-3", "name": "Aerospace Warehouse 3", "type": "warehouse", "region": "Europe", "col": 5, "label": "WH-3"}], "edges": [["SUP-I1-R1-T1", "FAC-I1-1"], ["SUP-I1-R1-T1", "FAC-I1-2"], ["SUP-I1-R1-T2", "SUP-I1-R3-T1"], ["SUP-I1-R1-T2", "SUP-I1-R4-T1"], ["SUP-I1-R1-T2", "SUP-I1-R5-T1"], ["SUP-I1-R1-T3", "SUP-I1-R1-T2"], ["SUP-I1-R1-T3", "SUP-I1-R5-T2"], ["SUP-I1-R1-T4", "SUP-I1-R1-T3"], ["SUP-I1-R1-T4", "SUP-I1-R5-T3"], ["SUP-I1-R2-T1", "FAC-I1-1"], ["SUP-I1-R2-T1", "FAC-I1-2"], ["SUP-I1-R2-T2", "SUP-I1-R1-T1"], ["SUP-I1-R2-T2", "SUP-I1-R2-T1"], ["SUP-I1-R2-T3", "SUP-I1-R1-T2"], ["SUP-I1-R2-T3", "SUP-I1-R2-T2"], ["SUP-I1-R2-T3", "SUP-I1-R3-T2"], ["SUP-I1-R2-T4", "SUP-I1-R2-T3"], ["SUP-I1-R2-T4", "SUP-I1-R3-T3"], ["SUP-I1-R3-T1", "FAC-I1-1"], ["SUP-I1-R3-T1", "FAC-I1-2"], ["SUP-I1-R3-T2", "SUP-I1-R3-T1"], ["SUP-I1-R3-T2", "SUP-I1-R4-T1"], ["SUP-I1-R3-T3", "SUP-I1-R1-T2"], ["SUP-I1-R3-T3", "SUP-I1-R2-T2"], ["SUP-I1-R3-T4", "SUP-I1-R2-T3"], ["SUP-I1-R3-T4", "SUP-I1-R5-T3"], ["SUP-I1-R4-T1", "FAC-I1-1"], ["SUP-I1-R4-T1", "FAC-I1-2"], ["SUP-I1-R4-T2", "SUP-I1-R2-T1"], ["SUP-I1-R4-T2", "SUP-I1-R3-T1"], ["SUP-I1-R4-T3", "SUP-I1-R2-T2"], ["SUP-I1-R4-T3", "SUP-I1-R5-T2"], ["SUP-I1-R4-T4", "SUP-I1-R1-T3"], ["SUP-I1-R4-T4", "SUP-I1-R5-T3"], ["SUP-I1-R5-T1", "FAC-I1-1"], ["SUP-I1-R5-T1", "FAC-I1-2"], ["SUP-I1-R5-T2", "SUP-I1-R2-T1"], ["SUP-I1-R5-T2", "SUP-I1-R3-T1"], ["SUP-I1-R5-T3", "SUP-I1-R4-T2"], ["SUP-I1-R5-T3", "SUP-I1-R5-T2"], ["SUP-I1-R5-T4", "SUP-I1-R4-T3"], ["SUP-I1-R5-T4", "SUP-I1-R5-T3"], ["FAC-I1-1", "WH-I1-1"], ["FAC-I1-1", "WH-I1-2"], ["FAC-I1-2", "WH-I1-2"], ["FAC-I1-2", "WH-I1-3"], ["WH-I1-1", "RET-I1-2"], ["WH-I1-1", "RET-I1-4"], ["WH-I1-1", "RET-I1-5"], ["WH-I1-2", "RET-I1-1"], ["WH-I1-2", "RET-I1-5"], ["WH-I1-3", "RET-I1-2"], ["WH-I1-3", "RET-I1-3"]], "days": [{"day": 0, "factor": 1.0, "counts": {"HIGH": 1, "MEDIUM": 1, "LOW": 11, "RECOVERED": 0}, "state": {"SUP-I1-R5-T1": {"level": "HIGH", "impact": 27.91, "distance": 1}, "SUP-I1-R4-T1": {"level": "MEDIUM", "impact": 13.95, "distance": 1}, "SUP-I1-R3-T1": {"level": "LOW", "impact": 6.98, "distance": 1}, "FAC-I1-1": {"level": "LOW", "impact": 8.79, "distance": 2}, "FAC-I1-2": {"level": "LOW", "impact": 8.79, "distance": 2}, "WH-I1-1": {"level": "LOW", "impact": 7.91, "distance": 3}, "WH-I1-2": {"level": "LOW", "impact": 7.91, "distance": 3}, "WH-I1-3": {"level": "LOW", "impact": 7.91, "distance": 3}, "RET-I1-1": {"level": "LOW", "impact": 7.12, "distance": 4}, "RET-I1-2": {"level": "LOW", "impact": 7.12, "distance": 4}, "RET-I1-3": {"level": "LOW", "impact": 7.12, "distance": 4}, "RET-I1-4": {"level": "LOW", "impact": 7.12, "distance": 4}, "RET-I1-5": {"level": "LOW", "impact": 7.12, "distance": 4}}}, {"day": 30, "factor": 0.58, "counts": {"HIGH": 0, "MEDIUM": 1, "LOW": 12, "RECOVERED": 0}, "state": {"SUP-I1-R5-T1": {"level": "MEDIUM", "impact": 16.05, "distance": 1}, "SUP-I1-R4-T1": {"level": "LOW", "impact": 8.02, "distance": 1}, "SUP-I1-R3-T1": {"level": "LOW", "impact": 4.01, "distance": 1}, "FAC-I1-1": {"level": "LOW", "impact": 5.06, "distance": 2}, "FAC-I1-2": {"level": "LOW", "impact": 5.06, "distance": 2}, "WH-I1-1": {"level": "LOW", "impact": 4.55, "distance": 3}, "WH-I1-2": {"level": "LOW", "impact": 4.55, "distance": 3}, "WH-I1-3": {"level": "LOW", "impact": 4.55, "distance": 3}, "RET-I1-1": {"level": "LOW", "impact": 4.1, "distance": 4}, "RET-I1-2": {"level": "LOW", "impact": 4.1, "distance": 4}, "RET-I1-3": {"level": "LOW", "impact": 4.1, "distance": 4}, "RET-I1-4": {"level": "LOW", "impact": 4.1, "distance": 4}, "RET-I1-5": {"level": "LOW", "impact": 4.1, "distance": 4}}}, {"day": 60, "factor": 0.15, "counts": {"HIGH": 0, "MEDIUM": 0, "LOW": 13, "RECOVERED": 0}, "state": {"SUP-I1-R5-T1": {"level": "LOW", "impact": 4.2, "distance": 1}, "SUP-I1-R4-T1": {"level": "LOW", "impact": 2.1, "distance": 1}, "SUP-I1-R3-T1": {"level": "LOW", "impact": 1.05, "distance": 1}, "FAC-I1-1": {"level": "LOW", "impact": 1.32, "distance": 2}, "FAC-I1-2": {"level": "LOW", "impact": 1.32, "distance": 2}, "WH-I1-1": {"level": "LOW", "impact": 1.19, "distance": 3}, "WH-I1-2": {"level": "LOW", "impact": 1.19, "distance": 3}, "WH-I1-3": {"level": "LOW", "impact": 1.19, "distance": 3}, "RET-I1-1": {"level": "LOW", "impact": 1.07, "distance": 4}, "RET-I1-2": {"level": "LOW", "impact": 1.07, "distance": 4}, "RET-I1-3": {"level": "LOW", "impact": 1.07, "distance": 4}, "RET-I1-4": {"level": "LOW", "impact": 1.07, "distance": 4}, "RET-I1-5": {"level": "LOW", "impact": 1.07, "distance": 4}}}, {"day": 90, "factor": 0.0, "counts": {"HIGH": 0, "MEDIUM": 0, "LOW": 0, "RECOVERED": 13}, "state": {"SUP-I1-R5-T1": {"level": "RECOVERED", "impact": 0.0, "distance": 1}, "SUP-I1-R4-T1": {"level": "RECOVERED", "impact": 0.0, "distance": 1}, "SUP-I1-R3-T1": {"level": "RECOVERED", "impact": 0.0, "distance": 1}, "FAC-I1-1": {"level": "RECOVERED", "impact": 0.0, "distance": 2}, "FAC-I1-2": {"level": "RECOVERED", "impact": 0.0, "distance": 2}, "WH-I1-1": {"level": "RECOVERED", "impact": 0.0, "distance": 3}, "WH-I1-2": {"level": "RECOVERED", "impact": 0.0, "distance": 3}, "WH-I1-3": {"level": "RECOVERED", "impact": 0.0, "distance": 3}, "RET-I1-1": {"level": "RECOVERED", "impact": 0.0, "distance": 4}, "RET-I1-2": {"level": "RECOVERED", "impact": 0.0, "distance": 4}, "RET-I1-3": {"level": "RECOVERED", "impact": 0.0, "distance": 4}, "RET-I1-4": {"level": "RECOVERED", "impact": 0.0, "distance": 4}, "RET-I1-5": {"level": "RECOVERED", "impact": 0.0, "distance": 4}}}]};
+
+const COLORS = { source: "#c0392b", HIGH: "#e8590c", MEDIUM: "#f59f00", LOW: "#ffe066",
+                 RECOVERED: "#b2f2bb", none: "#ced4da" };
+const COL_GAP = 130, ROW_GAP = 70, LEFT = 80, TOP = 110, R = 22;
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("chart");
+const tip = document.getElementById("tip");
+const slider = document.getElementById("day");
+
+function mk(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || svg).appendChild(e);
+  return e;
+}
+
+// Position of every node: one column per layer, rows centred
+const cols = {};
+DATA.nodes.forEach(n => { (cols[n.col] = cols[n.col] || []).push(n); });
+const maxRows = Math.max.apply(null, Object.values(cols).map(c => c.length));
+const pos = {};
+Object.keys(cols).forEach(c => {
+  const list = cols[c];
+  const offset = (maxRows - list.length) / 2 * ROW_GAP;
+  list.forEach((n, i) => { pos[n.id] = { x: LEFT + Number(c) * COL_GAP, y: TOP + offset + i * ROW_GAP }; });
+});
+const nCols = DATA.column_titles.length;
+const W = LEFT * 2 + (nCols - 1) * COL_GAP;
+const H = TOP + (maxRows - 1) * ROW_GAP + 60;
+svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+svg.setAttribute("width", W);
+svg.setAttribute("height", H);
+
+function stateOf(day, id) {
+  if (id === DATA.source) return { level: day.factor > 0 ? "source" : "RECOVERED" };
+  return day.state[id] || null;
+}
+
+function tooltipText(n, s) {
+  let text = "<b>" + n.name + "</b><br>" + n.id + "<br>" + n.type + " | " + n.region + "<br>";
+  if (!s) return text + "Not affected";
+  if (s.level === "source") return text + "DISRUPTED";
+  if (s.level === "RECOVERED" && s.impact === undefined) return text + "Recovered";
+  return text + s.level + (s.impact !== undefined ? " | impact " + s.impact + " | " + s.distance + " step(s) away" : "");
+}
+
+function draw(i) {
+  const day = DATA.days[i];
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const defs = mk("defs", {});
+  [["arrow", "#868e96"], ["arrowhot", "#c0392b"]].forEach(([id, color]) => {
+    const m = mk("marker", { id: id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, defs);
+    mk("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+  });
+
+  DATA.column_titles.forEach((title, c) => {
+    const t = mk("text", { x: LEFT + c * COL_GAP, y: TOP - 50, "text-anchor": "middle", "font-size": 13, fill: "#495057" });
+    t.textContent = title;
+  });
+
+  DATA.edges.forEach(([u, v]) => {
+    const su = stateOf(day, u), sv = stateOf(day, v);
+    const hot = su && sv && su.level !== "RECOVERED" && sv.level !== "RECOVERED";
+    const a = pos[u], b = pos[v];
+    mk("line", { x1: a.x + R, y1: a.y, x2: b.x - R - 3, y2: b.y,
+                 stroke: hot ? "#c0392b" : "#adb5bd", "stroke-width": hot ? 2.5 : 1,
+                 "marker-end": "url(#" + (hot ? "arrowhot" : "arrow") + ")" });
+  });
+
+  DATA.nodes.forEach(n => {
+    const s = stateOf(day, n.id);
+    const level = s ? s.level : "none";
+    const p = pos[n.id];
+    const g = mk("g", {});
+    g.addEventListener("mousemove", e => {
+      tip.style.display = "block";
+      tip.style.left = (e.clientX + 12) + "px";
+      tip.style.top = (e.clientY + 12) + "px";
+      tip.innerHTML = tooltipText(n, s);
+    });
+    g.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+    mk("circle", { cx: p.x, cy: p.y, r: R, fill: COLORS[level], stroke: "#495057" }, g);
+    const t = mk("text", { x: p.x, y: p.y + 4, "text-anchor": "middle", "font-size": 11,
+                           fill: level === "source" ? "white" : "#212529" }, g);
+    t.textContent = n.label;
+  });
+
+  const c = day.counts;
+  document.getElementById("dayLabel").textContent = "Day " + day.day;
+  document.getElementById("info").textContent =
+    "Starting impact " + DATA.start_impact + " | full recovery after about " + DATA.recovery_days +
+    " days | recovery factor " + day.factor + " | HIGH " + c.HIGH + ", MEDIUM " + c.MEDIUM +
+    ", LOW " + c.LOW + ", recovered " + c.RECOVERED;
+}
+
+document.getElementById("title").textContent = DATA.title;
+slider.max = DATA.days.length - 1;
+slider.addEventListener("input", () => draw(Number(slider.value)));
+
+let timer = null;
+document.getElementById("play").addEventListener("click", () => {
+  if (timer) { clearInterval(timer); timer = null; return; }
+  slider.value = 0; draw(0);
+  timer = setInterval(() => {
+    if (Number(slider.value) >= DATA.days.length - 1) { clearInterval(timer); timer = null; return; }
+    slider.value = Number(slider.value) + 1;
+    draw(Number(slider.value));
+  }, 1200);
+});
+
+draw(0);
+</script>
+</body>
+</html>
